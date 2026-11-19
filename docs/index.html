@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>FDB — Fundamentos de Banco de Dados</title>
+  <meta name="description" content="Trilhas Iniciante, Técnico e Avançado para aprender bancos de dados, com comparativos e guia de IA (janela de contexto e RAG)."/>
+  <meta property="og:title" content="FDB — Fundamentos de Banco de Dados"/>
+  <meta property="og:description" content="Aprenda bancos de dados do zero ao avançado. Compare SGBDs e use IA com RAG."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+  <script defer src="assets/ui.js"></script>
+  <meta name="color-scheme" content="light dark"/>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand">
+        <img src="01_capa.png" alt="FDB"/>
+        <span>FDB</span>
+      </div>
+      <button id="menu-toggle" class="theme-toggle" aria-label="Abrir menu" aria-expanded="false" style="display:none"></button>
+      <div class="menu" role="navigation" aria-label="Principal">
+        <a class="active" href="index.html">Início</a>
+        <a href="iniciante.html">Iniciante</a>
+        <a href="tecnico.html">Técnico</a>
+        <a href="avancado.html">Avançado</a>
+        <a href="ia.html">IA</a>
+        <a href="comparativos.html">Comparativos</a>
+        <a href="gerencia-informacoes.html">Gerência</a>
+        <a href="exercicios.html">Exercícios</a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Alternar tema">Tema</button>
+    </nav>
+  </header>
+  <main>
+    <section class="section" aria-labelledby="kinds-title">
+      <h2 id="kinds-title">Três formas de gerenciar informação</h2>
+      <div class="grid" role="list">
+        <div class="card gradient-emerald" role="listitem">
+          <div class="card-head"><span class="icon" aria-hidden="true">📊</span><h3>Estruturada</h3></div>
+          <p class="muted">Dados tabulares (colunas/linhas). SQL em SGBDs como PostgreSQL e MySQL. Ideal para registros padronizados.</p>
+          <a class="btn" href="gerencia-informacoes.html#estruturada" aria-label="Ver detalhes sobre gerência estruturada">Ver detalhes</a>
+        </div>
+        <div class="card gradient-blue" role="listitem">
+          <div class="card-head"><span class="icon" aria-hidden="true">📄</span><h3>Não Estruturada</h3></div>
+          <p class="muted">Texto, PDFs, imagens, áudios e vídeos. NLP e OCR para extrair significado e pesquisar conteúdo.</p>
+          <a class="btn" href="gerencia-informacoes.html#nao-estruturada" aria-label="Ver detalhes sobre gerência não estruturada">Ver detalhes</a>
+        </div>
+        <div class="card gradient-purple" role="listitem">
+          <div class="card-head"><span class="icon" aria-hidden="true">🔎</span><h3>Vetorial (RAG)</h3></div>
+          <p class="muted">Embeddings para busca semântica e respostas com IA. Base de sistemas RAG para consulta em linguagem natural.</p>
+          <a class="btn" href="gerencia-informacoes.html#vetorial" aria-label="Ver detalhes sobre gerência vetorial (RAG)">Ver detalhes</a>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:10px">Fonte: resumo em <a href="dados.txt">docs/dados.txt</a></p>
+    </section>
+
+    <section class="hero">
+      <div>
+        <h1>Aprenda Banco de Dados — do básico ao avançado</h1>
+        <p>Trilhas práticas com o porquê e o como usar. Compare SGBDs e aplique IA (janela de contexto e RAG) no seu fluxo de dados.</p>
+        <div class="cta">
+          <a class="btn" href="iniciante.html">Começar pelo Iniciante</a>
+          <a class="btn alt" href="ia.html">Explorar Guia de IA</a>
+        </div>
+      </div>
+      <div>
+        <img src="01_anatomia_tabela.png" alt="Anatomia de Tabela"/>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Trilhas</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Iniciante</h3>
+          <p class="muted">Fundamentos, modelagem e SQL essencial. Sempre com contexto: por que e como usar.</p>
+          <a class="btn" href="iniciante.html">Acessar trilha</a>
+        </div>
+        <div class="card">
+          <h3>Técnico</h3>
+          <p class="muted">Índices, transações, tipos de BD, boas práticas de consulta e integridade.</p>
+          <a class="btn" href="tecnico.html">Acessar trilha</a>
+        </div>
+        <div class="card">
+          <h3>Avançado</h3>
+          <p class="muted">Arquiteturas, desempenho, particionamento, analítico vs transacional e governança.</p>
+          <a class="btn" href="avancado.html">Acessar trilha</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Comparativos</h2>
+      <p class="muted">Entenda diferenças entre bancos relacionais, documentos, chave-valor, colunares, grafos, séries temporais e busca. Escolha com base em objetivo, consistência, escala e custo.</p>
+      <a class="btn" href="comparativos.html">Ver comparação</a>
+    </section>
+
+    <section class="section" aria-labelledby="comparativos-title">
+      <h2 id="comparativos-title">Gerência de Informações</h2>
+      <p class="muted">Veja a classificação completa, exemplos e tecnologias por tipo.</p>
+      <a class="btn" href="gerencia-informacoes.html">Ver classificação</a>
+    </section>
+
+    <section class="section">
+      <h2>IA aplicada a dados</h2>
+      <div class="list">
+        <div class="note">Por que usar IA: acelerar consultas, sumarizar dados, construir chat sobre base de conhecimento e guiar decisões.</div>
+        <div class="note">Como usar: escolha certa da janela de contexto e uso de RAG com vetores para escalar além do limite do modelo.</div>
+      </div>
+      <p><a href="ia.html">Acesse o guia completo</a></p>
+    </section>
+  </main>
+  <footer>
+    <p>FDB — Conteúdo educativo de Banco de Dados. Repositório com materiais e site estático em <code>docs/</code>. • Contato: <a href="mailto:inematds@gmail.com">inematds@gmail.com</a></p>
+  </footer>
+</body>
+</html>
+

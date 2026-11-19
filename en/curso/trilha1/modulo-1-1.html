@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Module 1.1 - Fundamentals and Modeling | FDB</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FACC15',
+            dark: {
+              900: '#111827',
+              800: '#1f2937',
+              700: '#374151',
+              600: '#4b5563'
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .dark body { background-color: #111827; }
+    .topic-explanation { display: none; }
+    .topic-explanation.active { display: block; }
+
+    /* ─── LIGHT MODE ─── */
+
+    /* Part 1 — Base overrides */
+    html:not(.dark) body { background-color: #f8fafc; }
+    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
+    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
+    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
+    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
+    html:not(.dark) .text-neutral-100 { color: #111827; }
+    html:not(.dark) .text-neutral-300 { color: #4b5563; }
+    html:not(.dark) .text-neutral-400 { color: #6b7280; }
+    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
+    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
+    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
+
+    /* Part 2 — Emerald overrides */
+    html:not(.dark) .text-emerald-400 { color: #059669; }
+    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.12); }
+    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5, 150, 105, 0.08); }
+    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5, 150, 105, 0.25); }
+    html:not(.dark) .hover\:bg-emerald-500\/30:hover { background-color: rgba(5, 150, 105, 0.18); }
+    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
+    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105, 0.08); }
+    html:not(.dark) .text-blue-400 { color: #2563eb; }
+    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
+    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
+    html:not(.dark) .text-purple-400 { color: #7c3aed; }
+    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
+    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
+
+    /* Part 3 — Remove gradients, special colors */
+    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
+    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .bg-primary\/10 { background-color: rgba(161, 98, 7, 0.08); }
+    html:not(.dark) .border-primary\/40 { border-color: rgba(161, 98, 7, 0.25); }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
+
+    /* Part 4 — Nav override */
+    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
+
+    /* Module page specific styles */
+    .concept-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.05));
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .tip-box {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.1), rgba(250, 204, 21, 0.05));
+      border: 1px solid rgba(250, 204, 21, 0.2);
+    }
+
+    pre {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      overflow-x: auto;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+    }
+
+    .inline-code {
+      background-color: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      padding: 0.125rem 0.5rem;
+      border-radius: 0.25rem;
+      font-size: 0.875rem;
+    }
+
+    html:not(.dark) .concept-box {
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.08), rgba(5, 150, 105, 0.03));
+      border-color: rgba(5, 150, 105, 0.2);
+    }
+
+    html:not(.dark) .tip-box {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.08), rgba(217, 119, 6, 0.03));
+      border-color: rgba(217, 119, 6, 0.2);
+    }
+
+    html:not(.dark) pre {
+      background-color: #f8fafc;
+      border-color: #e2e8f0;
+    }
+
+    html:not(.dark) pre code {
+      color: #1e293b;
+    }
+
+    html:not(.dark) .inline-code {
+      background-color: rgba(5, 150, 105, 0.1);
+      color: #059669;
+    }
+  </style>
+<link href="https://inematds.github.io/FDB/curso/trilha1/modulo-1-1.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/FDB/en/curso/trilha1/modulo-1-1.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/FDB/es/curso/trilha1/modulo-1-1.html" hreflang="es" rel="alternate"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha1/modulo-1-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-1-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../../../es/curso/trilha1/modulo-1-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<!-- Navigation -->
+<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-14">
+<div class="flex items-center space-x-4">
+<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
+<span class="text-2xl">🗄️</span>
+<span class="font-bold text-lg hidden sm:inline">FDB</span>
+</a>
+<span class="text-neutral-600">|</span>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://inema.club" target="_blank">INEMA.CLUB</a>
+</div>
+<div class="flex items-center space-x-1 sm:space-x-2">
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html">
+<span class="sm:hidden">T1</span>
+<span class="hidden sm:inline">Beginner</span>
+</a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html">
+<span class="sm:hidden">T2</span>
+<span class="hidden sm:inline">Technical</span>
+</a>
+<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
+<span class="sm:hidden">T3</span>
+<span class="hidden sm:inline">Advanced</span>
+</a>
+<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
+<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20">
+<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+</svg>
+<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- Breadcrumb -->
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+<nav class="flex items-center space-x-2 text-sm text-neutral-500">
+<a class="hover:text-emerald-400 transition-colors" href="../../index.html">Start</a>
+<span>/</span>
+<a class="hover:text-emerald-400 transition-colors" href="index.html">Track 1</a>
+<span>/</span>
+<span class="text-emerald-400">Module 1.1</span>
+</nav>
+</div>
+<!-- Header -->
+<section class="relative py-12 lg:py-16 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-emerald-900/30 via-transparent to-transparent"></div>
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+<div class="text-center">
+<span class="inline-block px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-full text-sm font-semibold mb-6 border border-emerald-500/30">
+          MODULE 1.1
+        </span>
+<h1 class="text-4xl sm:text-5xl font-bold mb-6">
+          Fundamentals and Modeling
+        </h1>
+<p class="text-xl text-neutral-400 max-w-3xl mx-auto mb-8">
+          Understand how data is organized in tables, how to ensure integrity, and how to model before writing a single line of SQL.
+        </p>
+<div class="flex flex-wrap justify-center gap-6">
+<div class="flex items-center space-x-2 text-neutral-400">
+<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>6 Topics</span>
+</div>
+<div class="flex items-center space-x-2 text-neutral-400">
+<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>30 min</span>
+</div>
+<div class="flex items-center space-x-2 text-neutral-400">
+<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Basic</span>
+</div>
+<div class="flex items-center space-x-2 text-neutral-400">
+<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Theory + Practice</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Topics Content -->
+<section class="py-12">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+<!-- Topic 1: Modelo Relacional -->
+<div class="scroll-mt-20" id="topico-1">
+<div class="flex items-center space-x-4 mb-6">
+<div class="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center border border-emerald-500/30">
+<span class="text-lg font-bold text-emerald-400">1</span>
+</div>
+<h2 class="text-3xl font-bold">Relational Model</h2>
+</div>
+<p class="text-neutral-300 mb-6 text-lg leading-relaxed">
+          The relational model is the foundation of practically every database you’ll use in your career. Created by Edgar F. Codd at IBM in 1970, it organizes data into <strong class="text-emerald-400">tables</strong> (called relations) with well-defined rows and columns. Each table represents a real-world entity.
+        </p>
+<div class="concept-box rounded-xl p-6 mb-6">
+<h3 class="text-lg font-bold text-emerald-400 mb-3">Fundamental concepts</h3>
+<ul class="space-y-2 text-neutral-300">
+<li><strong class="text-emerald-400">Table (Relation):</strong> A structure that stores an entity's data. Example: <code class="inline-code">cliente</code>, <code class="inline-code">pedido</code></li>
+<li><strong class="text-emerald-400">Row (Tuple/Record):</strong> An instance of the entity. E.g., a specific customer</li>
+<li><strong class="text-emerald-400">Column (Attribute):</strong> A property of the entity. E.g., name, email, date_of_birth</li>
+<li><strong class="text-emerald-400">Domain:</strong> The type of data a column accepts. Example: TEXT, INTEGER, DATE</li>
+</ul>
+</div>
+<div class="tip-box rounded-xl p-6 mb-6">
+<h3 class="text-lg font-bold text-primary mb-3">Practical tip</h3>
+<p class="text-neutral-300">Think of a table like an Excel spreadsheet, but with strict rules: each column has a type, each row is unique, and row order doesn't matter. The big difference is that in a relational database, the rules are <strong>imposed by the system</strong>, not on the user's discipline.</p>
+</div>
+<pre><code class="text-emerald-300">-- Exemplo: tabela cliente
+-- Cada linha = um cliente, cada coluna = um atributo
+
+CREATE TABLE cliente (
+  id    SERIAL PRIMARY KEY,    -- Coluna: identificador unico
+  nome  TEXT NOT NULL,          -- Coluna: nome obrigatorio
+  email TEXT UNIQUE             -- Coluna: email unico
+);
+
+-- Inserindo uma "tupla" (linha/registro)
+INSERT INTO cliente (nome, email)
+VALUES ('Ana Silva', 'ana@email.com');</code></pre>
+</div>
+<!-- Topic 2: Chaves Primarias e Estrangeiras -->
+<div class="scroll-mt-20" id="topico-2">
+<div class="flex items-center space-x-4 mb-6">
+<div class="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center border border-emerald-500/30">
+<span class="text-lg font-bold text-emerald-400">2</span>
+</div>
+<h2 class="text-3xl font-bold">Primary and Foreign Keys</h2>
+</div>
+<p class="text-neutral-300 mb-6 text-lg leading-relaxed">
+          Keys are the mechanism that gives records an identity and connects tables to each other. The <strong class="text-emerald-400">primary key (PK)</strong> ensures that each record is unique. The <strong class="text-emerald-400">foreign key (FK)</strong> creates a link between tables by referencing the PK of another table.
+        </p>
+<div class="concept-box rounded-xl p-6 mb-6">
+<h3 class="text-lg font-bold text-emerald-400 mb-3">How they work</h3>
+<ul class="space-y-2 text-neutral-300">
+<li><strong class="text-emerald-400">PRIMARY KEY:</strong> Identifies each record uniquely. Does not accept NULL or duplicates.</li>
+<li><strong class="text-emerald-400">FOREIGN KEY:</strong> Column that references the PK of another table, creating a relationship.</li>
+<li><strong class="text-emerald-400">REFERENCES:</strong> SQL keyword that defines which table/column the FK points to.</li>
+<li><strong class="text-emerald-400">ON DELETE CASCADE:</strong> When the parent record is deleted, the child records are removed automatically.</li>
+<li><strong class="text-emerald-400">Referential integrity:</strong> Ensures every FK points to an existing record in the parent table.</li>
+</ul>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+<div class="bg-emerald-500/10 rounded-xl p-4 border border-emerald-500/20">
+<h4 class="font-bold text-emerald-400 mb-2">DO</h4>
+<ul class="text-sm text-neutral-300 space-y-1">
+<li>Use SERIAL or UUID for PKs</li>
+<li>Define FKs with REFERENCES</li>
+<li>Think about ON DELETE first</li>
+</ul>
+</div>
+<div class="bg-red-500/10 rounded-xl p-4 border border-red-500/20">
+<h4 class="font-bold text-red-400 mb-2">DO NOT DO</h4>
+<ul class="text-sm text-neutral-300 space-y-1">
+<li>Use business data as PKs (CPF can change!)</li>
+<li>Ignoring FKs for "performance"</li>
+<li>Use CASCADE without thinking</li>
+</ul>
+</div>
+</div>
+<pre><code class="text-emerald-300">-- PK: identifica o cliente
+CREATE TABLE cliente (
+  id    SERIAL PRIMARY KEY,
+  nome  TEXT NOT NULL,
+  email TEXT UNIQUE
+);
+
+-- FK: conecta pedido ao cliente
+CREATE TABLE pedido (
+  id         SERIAL PRIMARY KEY,
+  cliente_id INT NOT NULL REFERENCES cliente(id)
+               ON DELETE CASCADE,
+  total      NUMERIC(10,2) NOT NULL,
+  criado_em  TIMESTAMP DEFAULT NOW()
+);
+
+-- Tentativa de inserir pedido com cliente inexistente:
+-- INSERT INTO pedido (cliente_id, total) VALUES (999, 50.00);
+-- ERRO: violacao de chave estrangeira!</code></pre>
+</div>
+<!-- Topic 3: Restricoes de Integridade -->
+<div class="scroll-mt-20" id="topico-3">
+<div class="flex items-center space-x-4 mb-6">
+<div class="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center border border-emerald-500/30">
+<span class="text-lg font-bold text-emerald-400">3</span>
+</div>
+<h2 class="text-3xl font-bold">Integrity Constraints</h2>
+</div>
+<p class="text-neutral-300 mb-6 text-lg leading-relaxed">
+          Constraints are declarative rules in the schema that prevent invalid data from entering the database. They are the <strong class="text-emerald-400">last line of defense</strong> provides integrity, even if the application has bugs. The database rejects data that violates the constraints.
+        </p>
+<div class="concept-box rounded-xl p-6 mb-6">
+<h3 class="text-lg font-bold text-emerald-400 mb-3">Types of constraints</h3>
+<ul class="space-y-2 text-neutral-300">
+<li><strong class="text-emerald-400">NOT NULL:</strong> The column doesn't accept null values. It requires the field to be filled in.</li>
+<li><strong class="text-emerald-400">UNIQUE:</strong> Prevents duplicate values in the column (but accepts multiple NULLs).</li>
+<li><strong class="text-emerald-400">CHECK:</strong> Validates that the value meets a condition. E.g.: <code class="inline-code">CHECK (idade &gt;= 0)</code></li>
+<li><strong class="text-emerald-400">DEFAULT:</strong> Defines a default value when none is provided in the INSERT.</li>
+</ul>
+</div>
+<div class="tip-box rounded-xl p-6 mb-6">
+<h3 class="text-lg font-bold text-primary mb-3">Layered validation</h3>
+<p class="text-neutral-300">The best practice is to validate at multiple layers: <strong>frontend</strong> (fast UX), <strong>backend</strong> (business rules), and <strong>database</strong> (last line of defense). Never rely only on frontend validation. The database is the only layer you control 100%.</p>
+</div>
+<pre><code class="text-emerald-300">CREATE TABLE produto (
+  id        SERIAL PRIMARY KEY,
+  nome      TEXT NOT NULL,                    -- obrigatorio
+  sku       TEXT UNIQUE NOT NULL,             -- unico e obrigatorio
+  preco     NUMERIC(10,2) NOT NULL
+            CHECK (preco &gt; 0),               -- deve ser positivo
+  estoque   INT NOT NULL DEFAULT 0
+            CHECK (estoque &gt;= 0),            -- nao pode ser negativo
+  ativo     BOOLEAN DEFAULT true              -- padrao: ativo
+);
+
+-- Tentativas que o banco REJEITA:
+-- INSERT INTO produto (nome, sku, preco) VALUES ('X', 'ABC', -10);
+-- ERRO: violacao de CHECK (preco &gt; 0)
+
+-- INSERT INTO produto (sku, preco) VALUES ('DEF', 25.00);
+-- ERRO: violacao de NOT NULL (nome)</code></pre>
+</div>
+<!-- Topic 4: Normalizacao -->
+<div class="scroll-mt-20" id="topico-4">
+<div class="flex items-center space-x-4 mb-6">
+<div class="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center border border-emerald-500/30">
+<span class="text-lg font-bold text-emerald-400">4</span>
+</div>
+<h2 class="text-3xl font-bold">Normalization (1NF to 3NF)</h2>
+</div>
+<p class="text-neutral-300 mb-6 text-lg leading-relaxed">
+          Normalization is the process of reorganizing tables to eliminate redundancy and prevent anomalies. It follows progressive steps called <strong class="text-emerald-400">normal forms</strong>. In practice, reaching 3NF solves most problems.
+        </p>
+<div class="concept-box rounded-xl p-6 mb-6">
+<h3 class="text-lg font-bold text-emerald-400 mb-3">The three normal forms</h3>
+<ul class="space-y-3 text-neutral-300">
+<li>
+<strong class="text-emerald-400">1NF (Atomicity):</strong> Each cell contains a single, indivisible value. No lists in a column. For example, instead of <code class="inline-code">telefones: "11-9999, 11-8888"</code>, create a table <code class="inline-code">telefone</code> separate.
+            </li>
+<li>
+<strong class="text-emerald-400">2NF (No partial dependency):</strong> Every non-key attribute depends on the entire primary key, not just part of it. Relevant when the PK is composite.
+            </li>
+<li>
+<strong class="text-emerald-400">3NF (No transitive dependency):</strong> No non-key attribute depends on another non-key attribute. If A depends on B and B depends on C, move B to its own table.
+            </li>
+</ul>
+</div>
+<div class="tip-box rounded-xl p-6 mb-6">
+<h3 class="text-lg font-bold text-primary mb-3">In practice</h3>
+<p class="text-neutral-300">Unnormalized tables cause three types of anomaly: <strong>insertion</strong> (I can't insert one piece of data without another), <strong>update</strong> (I need to update in N places) and <strong>deletion</strong> (I lose data I didn't want to lose). Normalization eliminates all three.</p>
+</div>
+<pre><code class="text-emerald-300">-- ANTES (nao normalizado, violando 1FN):
+-- | id | nome | telefones          |
+-- | 1  | Ana  | 11-9999, 11-8888   |  &lt;- lista em uma celula!
+
+-- DEPOIS (normalizado, 1FN):
+CREATE TABLE cliente (
+  id   SERIAL PRIMARY KEY,
+  nome TEXT NOT NULL
+);
+
+CREATE TABLE telefone (
+  id         SERIAL PRIMARY KEY,
+  cliente_id INT REFERENCES cliente(id),
+  numero     TEXT NOT NULL
+);
+
+-- Cada telefone e um registro separado
+INSERT INTO telefone (cliente_id, numero) VALUES (1, '11-9999');
+INSERT INTO telefone (cliente_id, numero) VALUES (1, '11-8888');</code></pre>
+</div>
+<!-- Topic 5: Modelagem ER -->
+<div class="scroll-mt-20" id="topico-5">
+<div class="flex items-center space-x-4 mb-6">
+<div class="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center border border-emerald-500/30">
+<span class="text-lg font-bold text-emerald-400">5</span>
+</div>
+<h2 class="text-3xl font-bold">ER Modeling</h2>
+</div>
+<p class="text-neutral-300 mb-6 text-lg leading-relaxed">
+          Before writing SQL, you model. The <strong class="text-emerald-400">Entity-Relationship (ER) Diagram</strong> is the database blueprint. It shows which entities exist, what attributes each has, and how they relate to one another.
+        </p>
+<div class="concept-box rounded-xl p-6 mb-6">
+<h3 class="text-lg font-bold text-emerald-400 mb-3">ER diagram components</h3>
+<ul class="space-y-2 text-neutral-300">
+<li><strong class="text-emerald-400">Entity:</strong> A real-world object (Customer, Order, Product). Becomes a table in the database.</li>
+<li><strong class="text-emerald-400">Attribute:</strong> An entity's property (name, price, date). Becomes a column.</li>
+<li><strong class="text-emerald-400">Relationship:</strong> Connection between entities. E.g.: Customer <em>does</em> Request.</li>
+<li><strong class="text-emerald-400">Cardinality:</strong> How many on one side relate to the other:
+              <ul class="ml-4 mt-1 space-y-1">
+<li><code class="inline-code">1:1</code> - One-to-one (person and CPF)</li>
+<li><code class="inline-code">1:N</code> - One-to-many (customer and orders)</li>
+<li><code class="inline-code">N:N</code> - Many-to-many (student and course, requires a junction table)</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="tip-box rounded-xl p-6 mb-6">
+<h3 class="text-lg font-bold text-primary mb-3">Practical tip</h3>
+<p class="text-neutral-300">Always model before creating tables. Use tools such as <strong>dbdiagram.io</strong>, <strong>draw.io</strong> or even pen and paper. A good ER diagram saves hours of refactoring. Remember: an N:N relationship always needs a <strong>associative table</strong> (junction table).</p>
+</div>
+<pre><code class="text-emerald-300">-- Exemplo de N:N: aluno cursa disciplina
+-- Precisa de tabela associativa "matricula"
+
+CREATE TABLE aluno (
+  id   SERIAL PRIMARY KEY,
+  nome TEXT NOT NULL
+);
+
+CREATE TABLE disciplina (
+  id   SERIAL PRIMARY KEY,
+  nome TEXT NOT NULL
+);
+
+-- Tabela ponte (resolve o N:N)
+CREATE TABLE matricula (
+  aluno_id      INT REFERENCES aluno(id),
+  disciplina_id INT REFERENCES disciplina(id),
+  semestre      TEXT NOT NULL,
+  PRIMARY KEY (aluno_id, disciplina_id, semestre)
+);</code></pre>
+</div>
+<!-- Topic 6: Quando Usar Relacional -->
+<div class="scroll-mt-20" id="topico-6">
+<div class="flex items-center space-x-4 mb-6">
+<div class="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center border border-emerald-500/30">
+<span class="text-lg font-bold text-emerald-400">6</span>
+</div>
+<h2 class="text-3xl font-bold">When to Use Relational</h2>
+</div>
+<p class="text-neutral-300 mb-6 text-lg leading-relaxed">
+          A relational database isn't the answer to everything. Knowing <strong class="text-emerald-400">when to use it and when not to</strong> is just as important as knowing SQL. The right choice depends on the nature of the data and the system requirements.
+        </p>
+<div class="concept-box rounded-xl p-6 mb-6">
+<h3 class="text-lg font-bold text-emerald-400 mb-3">When relational is ideal</h3>
+<ul class="space-y-2 text-neutral-300">
+<li><strong class="text-emerald-400">OLTP:</strong> Transactional systems (e-commerce, ERP, banking). Many small writes with strong integrity.</li>
+<li><strong class="text-emerald-400">Structured data:</strong> When the schema is well defined and changes little.</li>
+<li><strong class="text-emerald-400">Strong integrity:</strong> When data errors are costly (finance, healthcare, legal).</li>
+<li><strong class="text-emerald-400">Complex relationships:</strong> When data is connected in different ways and you need JOINs.</li>
+</ul>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+<div class="bg-emerald-500/10 rounded-xl p-4 border border-emerald-500/20">
+<h4 class="font-bold text-emerald-400 mb-2">USE RELATIONAL</h4>
+<ul class="text-sm text-neutral-300 space-y-1">
+<li>Financial transactions</li>
+<li>Records with strict rules</li>
+<li>Data with many relationships</li>
+<li>Complex SQL reports</li>
+</ul>
+</div>
+<div class="bg-red-500/10 rounded-xl p-4 border border-red-500/20">
+<h4 class="font-bold text-red-400 mb-2">CONSIDER ALTERNATIVES</h4>
+<ul class="text-sm text-neutral-300 space-y-1">
+<li>High-volume logs (use time-series)</li>
+<li>Semi-structured data (use document/JSON)</li>
+<li>Session cache (use key-value)</li>
+<li>Social graphs (use a graph database)</li>
+</ul>
+</div>
+</div>
+<div class="tip-box rounded-xl p-6">
+<h3 class="text-lg font-bold text-primary mb-3">Golden rule</h3>
+<p class="text-neutral-300">When in doubt, start with a relational database. PostgreSQL and MySQL cover 80% of use cases. Only migrate to NoSQL when you have a real scaling or data format problem that a relational database doesn't handle well. "Premature optimization is the root of all evil."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Summary -->
+<section class="py-12 bg-dark-800/50">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="text-2xl font-bold mb-6 text-emerald-400">Module 1.1 Summary</h2>
+<div class="space-y-3 mb-8">
+<div class="flex items-center space-x-3 text-neutral-300">
+<svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Relational model: tables, rows, columns, domains</span>
+</div>
+<div class="flex items-center space-x-3 text-neutral-300">
+<svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>PK identifies, FK connects, referential integrity protects</span>
+</div>
+<div class="flex items-center space-x-3 text-neutral-300">
+<svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Constraints (UNIQUE, NOT NULL, CHECK, DEFAULT) protect data</span>
+</div>
+<div class="flex items-center space-x-3 text-neutral-300">
+<svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Normalization (1NF-3NF) eliminates redundancy and anomalies</span>
+</div>
+<div class="flex items-center space-x-3 text-neutral-300">
+<svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>ER diagram: model before coding</span>
+</div>
+<div class="flex items-center space-x-3 text-neutral-300">
+<svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Relational is ideal for OLTP, structured data, and strong integrity</span>
+</div>
+</div>
+<!-- Navigation buttons -->
+<div class="flex items-center justify-between">
+<a class="inline-flex items-center space-x-2 px-4 py-2 bg-dark-700 text-neutral-300 rounded-lg hover:bg-dark-600 transition-colors border border-dark-600" href="index.html">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Back to Track</span>
+</a>
+<a class="inline-flex items-center space-x-2 px-6 py-3 bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30 transition-colors border border-emerald-500/30 font-semibold" href="modulo-1-2.html">
+<span>Next: Essential SQL</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="border-t border-dark-600 py-8 mt-16">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
+<p>🗄️ FDB - Database Fundamentals | <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" target="_blank">INEMA.CLUB</a> - 2026</p>
+</div>
+</footer>
+<!-- JavaScript -->
+<script>
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const darkIcon = document.getElementById('theme-toggle-dark-icon');
+    const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+    if (localStorage.getItem('theme') === 'light' || (!localStorage.getItem('theme') && !document.documentElement.classList.contains('dark'))) {
+      darkIcon.classList.remove('hidden');
+      document.documentElement.classList.remove('dark');
+    } else {
+      lightIcon.classList.remove('hidden');
+    }
+
+    themeToggle.addEventListener('click', function() {
+      darkIcon.classList.toggle('hidden');
+      lightIcon.classList.toggle('hidden');
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
