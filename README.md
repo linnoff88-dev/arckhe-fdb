@@ -1,4 +1,4 @@
-﻿# FDB - Fundamentos de Banco de Dados
+# FDB - Fundamentos de Banco de Dados
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -6,7 +6,7 @@
 </div>
 
 
-Curso completo de Banco de Dados no formato INEMA.CLUB, com 3 trilhas progressivas.
+Curso completo de Banco de Dados no formato ARCKHÉ AI, com 3 trilhas progressivas.
 
 ## Trilhas
 
@@ -64,23 +64,23 @@ Basta abrir `index.html` no navegador. Nao precisa de servidor.
 
 ## Formato
 
-Segue o design system INEMA.CLUB:
+Segue o design system ARCKHÉ AI:
 - Cores por trilha (Emerald, Blue, Purple)
-- Nav padrao com logo, INEMA.CLUB, trilhas e theme toggle
+- Nav padrao com logo, ARCKHÉ AI, trilhas e theme toggle
 - Topicos com numero em circulo e 3 secoes (O que e / Por que / Conceitos-chave)
 - Light mode com overrides de cor para contraste adequado
 
 ## Contato
 
-E-mail: inematds@gmail.com
+E-mail: linnoff88-dev@gmail.com
 
-<!-- inema-backlink:v1 -->
-## Mais no INEMA.CLUB
+<!-- ARCKHÉ-backlink:v1 -->
+## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://www.inema.club/cursos/8-fdb-fundamentos-de-banco-de-dados/)
-- [Guia: como aprender inteligÃªncia artificial](https://www.inema.club/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://www.inema.club/cursos/)
-<!-- /inema-backlink:v1 -->
+- [Ficha completa deste curso](https://www.ARCKHÉ AI/cursos/8-fdb-fundamentos-de-banco-de-dados/)
+- [Guia: como aprender inteligÃªncia artificial](https://www.ARCKHÉ AI/aprender-inteligencia-artificial/)
+- [Todos os cursos](https://www.ARCKHÉ AI/cursos/)
+<!-- /ARCKHÉ-backlink:v1 -->
 
 ---
 
