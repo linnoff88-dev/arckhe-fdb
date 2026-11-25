@@ -33,7 +33,7 @@
         <ol>
           <li>Modele uma tabela <code>cliente</code> com PK, nome e email único. Por quê: integridade. Como: PK (id) e UNIQUE (email).</li>
           <li>Insira 3 clientes e consulte apenas os que têm email. Por quê: filtragem. Como: <code>WHERE email IS NOT NULL</code>.</li>
-          <li>Crie a tabela <code>pedido</code> com FK para <code>cliente</code>. Por quê: relação. Como: <code>FOREIGN KEY</code>.</li>
+          <li>Crie a tabela <code>pedido</code> com FK para <code>cliente</code>. Por quê: relaçêo. Como: <code>FOREIGN KEY</code>.</li>
         </ol>
       </div>
       <pre><code>CREATE TABLE cliente (
@@ -55,14 +55,14 @@ CREATE TABLE pedido (
       <div class="card">
         <ol>
           <li>Crie índice em <code>pedido(cliente_id)</code> e compare EXPLAIN antes/depois. Por quê: acelerar JOIN/filtro. Como: <code>CREATE INDEX</code>.</li>
-          <li>Implemente transação de transferência entre contas com rollback em caso de erro. Por quê: atomicidade. Como: <code>BEGIN/COMMIT/ROLLBACK</code>.</li>
-          <li>Projete consulta com agregação (total por cliente) e ordene. Por quê: relatórios. Como: <code>GROUP BY</code>.</li>
+          <li>Implemente transaçêo de transferência entre contas com rollback em caso de erro. Por quê: atomicidade. Como: <code>BEGIN/COMMIT/ROLLBACK</code>.</li>
+          <li>Projete consulta com agregaçêo (total por cliente) e ordene. Por quê: relatórios. Como: <code>GROUP BY</code>.</li>
         </ol>
       </div>
       <pre><code>CREATE INDEX idx_pedido_cliente ON pedido (cliente_id);
 EXPLAIN ANALYZE SELECT * FROM pedido WHERE cliente_id = 1;
 
--- Agregação
+-- Agregaçêo
 SELECT c.nome, SUM(p.total) AS total
 FROM cliente c JOIN pedido p ON p.cliente_id = c.id
 GROUP BY c.nome
@@ -74,9 +74,9 @@ ORDER BY total DESC;
       <h2>Avançado</h2>
       <div class="card">
         <ol>
-          <li>Particione <code>pedido</code> por faixa de data. Por quê: manutenção/performance. Como: tabelas particionadas.</li>
+          <li>Particione <code>pedido</code> por faixa de data. Por quê: manutençêo/performance. Como: tabelas particionadas.</li>
           <li>Implemente um mini‑ETL: exporte <code>pedido</code> diário e gere resumo (OLAP) em tabela colunar/sumarizada. Por quê: separar OLTP/OLAP. Como: job diário + tabela agregada.</li>
-          <li>Elabore política de retenção (ex.: 18 meses). Por quê: custo/lei. Como: <code>DELETE/ARCHIVE</code> programado.</li>
+          <li>Elabore política de retençêo (ex.: 18 meses). Por quê: custo/lei. Como: <code>DELETE/ARCHIVE</code> programado.</li>
         </ol>
       </div>
       <p class="muted">Dica: use o arquivo <code>docs/dados.txt</code> como fonte simples para popular tabelas em seus testes.</p>

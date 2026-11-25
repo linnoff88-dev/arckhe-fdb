@@ -2,19 +2,19 @@
 
 ## 📚 Sobre o Curso
 
-Este é um curso completo e visual sobre fundamentos de banco de dados, criado especialmente para leigos e pessoas que não dominam a área de estrutura de dados. O conteúdo é objetivo, didático e repleto de ilustrações profissionais para facilitar o aprendizado.
+Este é um curso completo e visual sobre fundamentos de banco de dados, criado especialmente para leigos e pessoas que nêo dominam a área de estrutura de dados. O conteúdo é objetivo, didático e repleto de ilustrações profissionais para facilitar o aprendizado.
 
 ## 🎯 Conteúdo Abordado
 
 O curso cobre desde conceitos básicos até tecnologias modernas:
 
-1. **O Que São Bancos de Dados** - Conceitos fundamentais com analogias práticas
+1. **O Que Sêo Bancos de Dados** - Conceitos fundamentais com analogias práticas
 2. **Arquitetura e Estrutura** - Os três níveis de arquitetura ANSI-SPARC
 3. **Bancos de Dados Relacionais (SQL)** - PostgreSQL, Supabase e operações CRUD
-4. **Evolução - Bancos NoSQL** - Tipos e quando usar cada um
+4. **Evoluçêo - Bancos NoSQL** - Tipos e quando usar cada um
 5. **Tecnologias Modernas - Bancos Vetoriais** - IA e busca semântica
-6. **Business Intelligence (BI)** - Do dado bruto à decisão estratégica
-7. **Linha do Tempo da Evolução** - História dos bancos de dados
+6. **Business Intelligence (BI)** - Do dado bruto à decisêo estratégica
+7. **Linha do Tempo da Evoluçêo** - História dos bancos de dados
 
 ## 🎨 Recursos Visuais
 
@@ -34,8 +34,8 @@ O curso utiliza exemplos com ferramentas populares:
 
 ## 📖 Formatos Disponíveis
 
-- **manual_banco_dados.md** - Versão Markdown (recomendado para leitura online)
-- **manual_banco_dados.pdf** - Versão PDF (33 MB, ideal para impressão)
+- **manual_banco_dados.md** - Versêo Markdown (recomendado para leitura online)
+- **manual_banco_dados.pdf** - Versêo PDF (33 MB, ideal para impressêo)
 - **assets/** - Pasta com todas as 26 ilustrações e diagramas
 
 ## 👨‍🏫 Metodologia
@@ -46,12 +46,12 @@ O curso foi desenvolvido com uma abordagem didática que prioriza:
 - ✅ Muitas ilustrações profissionais e elegantes
 - ✅ Conteúdo objetivo e direto ao ponto
 - ✅ Exemplos práticos do dia a dia
-- ✅ Progressão lógica do básico ao avançado
+- ✅ Progressêo lógica do básico ao avançado
 
 ## 🚀 Como Usar
 
 1. Comece lendo o **manual_banco_dados.md** ou **manual_banco_dados.pdf**
-2. Acompanhe as ilustrações para melhor compreensão
+2. Acompanhe as ilustrações para melhor compreensêo
 3. Pratique os conceitos com ferramentas como Supabase
 4. Revise os diagramas técnicos sempre que necessário
 
@@ -59,5 +59,5 @@ O curso foi desenvolvido com uma abordagem didática que prioriza:
 
 **Criado por:** Manus AI  
 **Data:** Outubro 2025  
-**Versão:** 1.0
+**Versêo:** 1.0
 

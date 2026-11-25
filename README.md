@@ -78,7 +78,7 @@ E-mail: linnoff88-dev@gmail.com
 ## Mais no ARCKHÉ AI
 
 - [Ficha completa deste curso](https://www.ARCKHÉ AI/cursos/8-fdb-fundamentos-de-banco-de-dados/)
-- [Guia: como aprender inteligÃªncia artificial](https://www.ARCKHÉ AI/aprender-inteligencia-artificial/)
+- [Guia: como aprender inteligência artificial](https://www.ARCKHÉ AI/aprender-inteligencia-artificial/)
 - [Todos os cursos](https://www.ARCKHÉ AI/cursos/)
 <!-- /ARCKHÉ-backlink:v1 -->
 

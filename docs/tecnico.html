@@ -31,12 +31,12 @@
       <h2>1) Índices</h2>
       <ul class="list">
         <li><b>Por que:</b> acelerar buscas e JOINs reduzindo I/O.</li>
-        <li><b>Como:</b> escolha colunas seletivas, avalie EXPLAIN/EXPLAIN ANALYZE e evite sobreindexação.</li>
+        <li><b>Como:</b> escolha colunas seletivas, avalie EXPLAIN/EXPLAIN ANALYZE e evite sobreindexaçêo.</li>
       </ul>
       <pre><code>-- Índice para busca por email
 CREATE INDEX idx_cliente_email ON cliente (email);
 
--- Investigue plano de execução (PostgreSQL)
+-- Investigue plano de execuçêo (PostgreSQL)
 EXPLAIN ANALYZE SELECT * FROM cliente WHERE email = 'ana@example.com';
       </code></pre>
     </section>
@@ -44,7 +44,7 @@ EXPLAIN ANALYZE SELECT * FROM cliente WHERE email = 'ana@example.com';
     <section class="section">
       <h2>2) Transações e Isolamento</h2>
       <ul class="list">
-        <li><b>Por que:</b> garantir ACID, consistência e recuperação.</li>
+        <li><b>Por que:</b> garantir ACID, consistência e recuperaçêo.</li>
         <li><b>Como:</b> delimite transações curtas, escolha nível de isolamento conforme risco (READ COMMITTED, REPEATABLE READ, SERIALIZABLE).</li>
       </ul>
       <pre><code>BEGIN;
