@@ -1,10 +1,6 @@
+[![arckhe-fdb — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-fdb/)
+
 # FDB - Fundamentos de Banco de Dados
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
-
 
 Curso completo de Banco de Dados no formato ARCKHÉ AI, com 3 trilhas progressivas.
 
@@ -21,26 +17,26 @@ Total: 6 modulos, 38 topicos, ~4.5h de conteudo.
 ## Estrutura
 
 ```
-arckhe-fdb/
-â”œâ”€â”€ index.html                          # Landing page
-â”œâ”€â”€ curso/
-â”‚   â”œâ”€â”€ trilha1/                        # Iniciante (Emerald)
-â”‚   â”‚   â”œâ”€â”€ index.html                  # Index com cards e topicos expansiveis
-â”‚   â”‚   â”œâ”€â”€ modulo-1-1.html             # Fundamentos e Modelagem
-â”‚   â”‚   â””â”€â”€ modulo-1-2.html             # SQL Essencial
-â”‚   â”œâ”€â”€ trilha2/                        # Tecnico (Blue)
-â”‚   â”‚   â”œâ”€â”€ index.html
-â”‚   â”‚   â”œâ”€â”€ modulo-2-1.html             # Indices e Transacoes
-â”‚   â”‚   â””â”€â”€ modulo-2-2.html             # Tipos e Comparativos de SGBDs
-â”‚   â””â”€â”€ trilha3/                        # Avancado (Purple)
-â”‚       â”œâ”€â”€ index.html
-â”‚       â”œâ”€â”€ modulo-3-1.html             # Arquitetura e Performance
-â”‚       â””â”€â”€ modulo-3-2.html             # IA Aplicada a Dados (RAG, vetores)
-â”œâ”€â”€ docs/                               # Versao anterior (referencia)
-â”‚   â”œâ”€â”€ *.html                          # Paginas antigas
-â”‚   â”œâ”€â”€ *.pdf                           # Materiais complementares
-â”‚   â””â”€â”€ assets/                         # CSS e imagens antigos
-â””â”€â”€ README.md
+FDB/
+├── index.html                          # Landing page
+├── curso/
+│   ├── trilha1/                        # Iniciante (Emerald)
+│   │   ├── index.html                  # Index com cards e topicos expansiveis
+│   │   ├── modulo-1-1.html             # Fundamentos e Modelagem
+│   │   └── modulo-1-2.html             # SQL Essencial
+│   ├── trilha2/                        # Tecnico (Blue)
+│   │   ├── index.html
+│   │   ├── modulo-2-1.html             # Indices e Transacoes
+│   │   └── modulo-2-2.html             # Tipos e Comparativos de SGBDs
+│   └── trilha3/                        # Avancado (Purple)
+│       ├── index.html
+│       ├── modulo-3-1.html             # Arquitetura e Performance
+│       └── modulo-3-2.html             # IA Aplicada a Dados (RAG, vetores)
+├── docs/                               # Versao anterior (referencia)
+│   ├── *.html                          # Paginas antigas
+│   ├── *.pdf                           # Materiais complementares
+│   └── assets/                         # CSS e imagens antigos
+└── README.md
 ```
 
 ## Tecnologias
@@ -74,17 +70,10 @@ Segue o design system ARCKHÉ AI:
 
 E-mail: linnoff88-dev@gmail.com
 
-<!-- ARCKHÉ-backlink:v1 -->
+<!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://www.ARCKHÉ AI/cursos/8-fdb-fundamentos-de-banco-de-dados/)
-- [Guia: como aprender inteligência artificial](https://www.ARCKHÉ AI/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://www.ARCKHÉ AI/cursos/)
-<!-- /ARCKHÉ-backlink:v1 -->
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-fdb/cursos/8-fdb-fundamentos-de-banco-de-dados/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-fdb/aprender-inteligencia-artificial/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-fdb/cursos/)
+<!-- /arckhe-backlink:v1 -->

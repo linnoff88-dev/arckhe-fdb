@@ -1,13 +1,13 @@
 /* Tema claro por padrêo com alternância para escuro; tipografia Inter */
 :root{
   --bg:#f8fafc; --panel:#ffffff; --text:#0f172a; --muted:#475569;
-  --brand:#2563eb; --accent:#10b981; --warn:#f59e0b;
+  --brand:#2563eb; --accent:#10b981; --warn:#6C67BD;
   --border:#e2e8f0; --shadow:0 10px 25px rgba(2,6,23,.08);
   --radius:14px; --gap:18px; --pad:18px;
 }
 [data-theme="dark"]{
   --bg:#0f1220; --panel:#171a2a; --text:#e7e8ee; --muted:#a4a8c0;
-  --brand:#6ea8fe; --accent:#5eead4; --warn:#fbbf24;
+  --brand:#6ea8fe; --accent:#5eead4; --warn:#AA85B1;
   --border:#23263a; --shadow:0 10px 25px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
