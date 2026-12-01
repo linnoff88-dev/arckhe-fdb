@@ -1,8 +1,8 @@
 # FDB - Fundamentos de Banco de Dados
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -21,7 +21,7 @@ Total: 6 modulos, 38 topicos, ~4.5h de conteudo.
 ## Estrutura
 
 ```
-FDB/
+arckhe-fdb/
 â”œâ”€â”€ index.html                          # Landing page
 â”œâ”€â”€ curso/
 â”‚   â”œâ”€â”€ trilha1/                        # Iniciante (Emerald)
@@ -85,6 +85,6 @@ E-mail: linnoff88-dev@gmail.com
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
