@@ -1,15 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="es">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Ruta 1 - Principiante | FDB - Fundamentos de bases de datos</title>
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="es"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Ruta 1 - Principiante | FDB - Fundamentos de bases de datos</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -24,506 +44,7 @@
           }
         }
       }
-    }
-  </script>
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-
-    /* ─── LIGHT MODE ─── */
-
-    /* Part 1 — Base overrides */
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* Part 2 — Emerald overrides */
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5, 150, 105, 0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5, 150, 105, 0.25); }
-    html:not(.dark) .hover\:bg-emerald-500\/30:hover { background-color: rgba(5, 150, 105, 0.18); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105, 0.08); }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
-
-    /* Part 3 — Remove gradients, special colors */
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(108, 103, 189, 0.12); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(108, 103, 189, 0.35); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-
-    /* Part 4 — Nav override */
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-fdb/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-fdb/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-fdb/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha1/" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha1/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="./" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
-<!-- Navigation -->
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🗄️</span>
-<span class="font-bold text-lg hidden sm:inline">FDB</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html">
-<span class="sm:hidden">T1</span>
-<span class="hidden sm:inline">Principiante</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html">
-<span class="sm:hidden">T2</span>
-<span class="hidden sm:inline">Técnico</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
-<span class="sm:hidden">T3</span>
-<span class="hidden sm:inline">Avanzado</span>
-</a>
-<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20">
-<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-</svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20">
-<path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path>
-</svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- Hero Section -->
-<section class="relative py-12 lg:py-16 overflow-hidden">
-<div class="absolute inset-0 bg-gradient-to-br from-emerald-900/30 via-transparent to-transparent"></div>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-<div class="text-center">
-<span class="inline-block px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-full text-sm font-semibold mb-6 border border-emerald-500/30">
-          RUTA 1
-        </span>
-<h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-          Fundamentos y SQL
-        </h1>
-<p class="text-xl text-neutral-400 max-w-3xl mx-auto mb-8">
-          Aprende los fundamentos de las bases de datos relacionales y domina el SQL esencial.
-          Desde el modelado hasta las consultas, construye una base sólida para tu carrera.
-        </p>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
-<div class="bg-dark-800 rounded-xl p-3 border border-dark-600">
-<span class="text-2xl font-bold text-emerald-400">2</span>
-<p class="text-neutral-400 text-sm">Módulos</p>
-</div>
-<div class="bg-dark-800 rounded-xl p-3 border border-dark-600">
-<span class="text-2xl font-bold text-emerald-400">12</span>
-<p class="text-neutral-400 text-sm">Temas</p>
-</div>
-<div class="bg-dark-800 rounded-xl p-3 border border-dark-600">
-<span class="text-2xl font-bold text-emerald-400">~1h</span>
-<p class="text-neutral-400 text-sm">Duración</p>
-</div>
-<div class="bg-dark-800 rounded-xl p-3 border border-dark-600">
-<span class="text-2xl font-bold text-emerald-400">Básico</span>
-<p class="text-neutral-400 text-sm">Nivel</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Navigation Cards -->
-<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-<h2 class="text-2xl font-bold mb-6">Descripción general de los módulos</h2>
-<p class="text-neutral-400 mb-8">Haz clic en una tarjeta para acceder al módulo completo.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16">
-<a class="bg-dark-800 rounded-xl border border-dark-600 p-5 hover:border-emerald-500/50 hover:bg-dark-700/50 transition-all cursor-pointer block group" href="modulo-1-1.html">
-<div class="flex items-center justify-between mb-3">
-<span class="text-emerald-400 font-bold">1.1</span>
-<span class="text-xs text-neutral-500">~30 min</span>
-</div>
-<h3 class="text-lg font-bold mb-2 group-hover:text-emerald-400 transition-colors">Fundamentos y modelado</h3>
-<p class="text-neutral-400 text-sm">Modelo relacional, claves, restricciones, normalización y modelado ER</p>
-</a>
-<a class="bg-dark-800 rounded-xl border border-dark-600 p-5 hover:border-emerald-500/50 hover:bg-dark-700/50 transition-all cursor-pointer block group" href="modulo-1-2.html">
-<div class="flex items-center justify-between mb-3">
-<span class="text-emerald-400 font-bold">1.2</span>
-<span class="text-xs text-neutral-500">~30 min</span>
-</div>
-<h3 class="text-lg font-bold mb-2 group-hover:text-emerald-400 transition-colors">SQL esencial</h3>
-<p class="text-neutral-400 text-sm">CREATE, INSERT, SELECT, JOIN, GROUP BY y DELETE</p>
-</a>
-</div>
-</section>
-<!-- Modules Section -->
-<section class="py-16" id="modulos">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<!-- Module 1.1: Fundamentos e Modelagem -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-<div class="p-6 border-b border-dark-600">
-<div class="flex items-center space-x-4">
-<div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center">
-<span class="text-xl font-bold text-emerald-400">1.1</span>
-</div>
-<div>
-<div class="flex items-center space-x-2 mb-1">
-<span class="text-xs text-neutral-500">~30 min</span>
-</div>
-<h2 class="text-2xl font-bold text-neutral-100">Fundamentos y modelado</h2>
-<p class="text-neutral-400">Entiende el modelo relacional, las claves, las restricciones, la normalización y el modelado ER</p>
-</div>
-</div>
-</div>
-<ul class="divide-y divide-dark-600">
-<!-- Topic 1 -->
-<li class="topic-item">
-<button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">1</span>
-<span>Modelo relacional - Tablas que organizan datos</span>
-</button>
-<div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4">
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Qué es:</strong> Sistema para organizar datos en tablas con filas y columnas, creado por Edgar Codd. Cada tabla representa una entidad del mundo real y las relaciones entre los datos se establecen de forma explícita.
-              </p>
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Por qué aprender:</strong> Base de todas las bases de datos SQL modernas. Entender el modelo relacional es un requisito previo para cualquier trabajo con bases de datos.
-              </p>
-<p class="text-sm text-neutral-300">
-<strong class="text-emerald-400">Conceptos clave:</strong> Tabla (relación), Fila (tupla/registro), Columna (atributo), Dominio (tipo de datos)
-              </p>
-</div>
-</li>
-<!-- Topic 2 -->
-<li class="topic-item">
-<button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">2</span>
-<span>Claves primarias y foráneas - Identificación y relaciones</span>
-</button>
-<div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4">
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Qué es:</strong> PK identifica cada registro de forma única. FK conecta tablas entre sí y establece relaciones entre entidades.
-              </p>
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Por qué aprender:</strong> Sin claves no hay integridad. FK impide que haya datos huérfanos y garantiza que las relaciones entre tablas sean válidas.
-              </p>
-<p class="text-sm text-neutral-300">
-<strong class="text-emerald-400">Conceptos clave:</strong> PRIMARY KEY, FOREIGN KEY, REFERENCES, ON DELETE CASCADE, integridad referencial
-              </p>
-</div>
-</li>
-<!-- Topic 3 -->
-<li class="topic-item">
-<button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">3</span>
-<span>Restricciones de integridad - Protección de los datos</span>
-</button>
-<div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4">
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Qué es:</strong> Reglas que la base de datos aplica para garantizar la validez de los datos (UNIQUE, NOT NULL, CHECK). Son restricciones declarativas en el esquema.
-              </p>
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Por qué aprender:</strong> Los datos no válidos cuestan caro. La validación en la base de datos es la última línea de defensa contra las inconsistencias.
-              </p>
-<p class="text-sm text-neutral-300">
-<strong class="text-emerald-400">Conceptos clave:</strong> UNIQUE, NOT NULL, CHECK, DEFAULT, validación en capas
-              </p>
-</div>
-</li>
-<!-- Topic 4 -->
-<li class="topic-item">
-<button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">4</span>
-<span>Normalización (1FN a 3FN) - Eliminación de redundancia</span>
-</button>
-<div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4">
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Qué es:</strong> Proceso de reorganizar tablas para reducir la duplicación y las dependencias. Sigue formas normales progresivas.
-              </p>
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Por qué aprender:</strong> Las tablas no normalizadas causan anomalías de inserción, actualización y eliminación. La normalización elimina la redundancia.
-              </p>
-<p class="text-sm text-neutral-300">
-<strong class="text-emerald-400">Conceptos clave:</strong> 1FN (atomicidad), 2FN (dependencia parcial), 3FN (dependencia transitiva)
-              </p>
-</div>
-</li>
-<!-- Topic 5 -->
-<li class="topic-item">
-<button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">5</span>
-<span>Modelado ER - Diagrama antes del código</span>
-</button>
-<div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4">
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Qué es:</strong> Diagrama Entidad-Relación que modela la estructura antes de crear tablas. Representa visualmente las entidades y sus conexiones.
-              </p>
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Por qué aprender:</strong> Construir sin modelar es como construir sin planos. Evita el retrabajo y garantiza que el esquema cumpla con los requisitos.
-              </p>
-<p class="text-sm text-neutral-300">
-<strong class="text-emerald-400">Conceptos clave:</strong> Entidad, atributo, relación, cardinalidad (1:1, 1:N, N:N)
-              </p>
-</div>
-</li>
-<!-- Topic 6 -->
-<li class="topic-item">
-<button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">6</span>
-<span>Cuándo usar una base de datos relacional - Cómo elegir el modelo adecuado</span>
-</button>
-<div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4">
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Qué es:</strong> Criterios para decidir si una base de datos relacional es la mejor opción para tu caso de uso. No todos los problemas son un clavo.
-              </p>
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Por qué aprender:</strong> No todos los problemas necesitan SQL. Saber cuándo usarlo (y cuándo no) evita problemas de arquitectura.
-              </p>
-<p class="text-sm text-neutral-300">
-<strong class="text-emerald-400">Conceptos clave:</strong> OLTP, datos estructurados, integridad sólida y cuándo NO usar el modelo relacional
-              </p>
-</div>
-</li>
-</ul>
-<div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-<button class="inline-flex items-center space-x-2 px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30 transition-colors border border-emerald-500/30" onclick="openModal('modal-mod11')">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-<path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-</svg>
-<span>Ver en modal</span>
-</button>
-<a class="inline-flex items-center space-x-2 px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30 transition-colors border border-emerald-500/30" href="modulo-1-1.html">
-<span>Ver completo</span>
-<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-</svg>
-</a>
-</div>
-</div>
-<!-- Module 1.2: SQL Essencial -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6">
-<div class="p-6 border-b border-dark-600">
-<div class="flex items-center space-x-4">
-<div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center">
-<span class="text-xl font-bold text-emerald-400">1.2</span>
-</div>
-<div>
-<div class="flex items-center space-x-2 mb-1">
-<span class="text-xs text-neutral-500">~30 min</span>
-</div>
-<h2 class="text-2xl font-bold text-neutral-100">SQL esencial</h2>
-<p class="text-neutral-400">Domina los comandos fundamentales: CREATE, INSERT, SELECT, JOIN, GROUP BY y DELETE</p>
-</div>
-</div>
-</div>
-<ul class="divide-y divide-dark-600">
-<!-- Topic 1 -->
-<li class="topic-item">
-<button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">1</span>
-<span>CREATE TABLE - Creación de estructuras</span>
-</button>
-<div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4">
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Qué es:</strong> Comando DDL para definir tablas con columnas, tipos y restricciones. El punto de partida de cualquier base de datos.
-              </p>
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Por qué aprender:</strong> Todo comienza con la tabla. Un error en la estructura afecta a todo el sistema desde el inicio.
-              </p>
-<p class="text-sm text-neutral-300">
-<strong class="text-emerald-400">Conceptos clave:</strong> CREATE TABLE, tipos (TEXT, INT, NUMERIC, SERIAL), PRIMARY KEY, REFERENCES
-              </p>
-</div>
-</li>
-<!-- Topic 2 -->
-<li class="topic-item">
-<button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">2</span>
-<span>INSERT y UPDATE - Manipulación de datos</span>
-</button>
-<div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4">
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Qué es:</strong> Comandos DML para insertar registros nuevos y actualizar los existentes. La base del CRUD.
-              </p>
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Por qué aprender:</strong> CRUD básico. Todo sistema necesita crear y modificar datos de forma segura y eficiente.
-              </p>
-<p class="text-sm text-neutral-300">
-<strong class="text-emerald-400">Conceptos clave:</strong> INSERT INTO...VALUES, UPDATE...SET...WHERE, RETURNING, upsert
-              </p>
-</div>
-</li>
-<!-- Topic 3 -->
-<li class="topic-item">
-<button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">3</span>
-<span>SELECT y WHERE - Consultar datos</span>
-</button>
-<div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4">
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Qué es:</strong> Comando para leer datos con filtros, ordenamiento y límite. El comando más usado en SQL.
-              </p>
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Por qué aprender:</strong> El 80% del trabajo con bases de datos consiste en leer. Dominar SELECT es esencial para cualquier profesional.
-              </p>
-<p class="text-sm text-neutral-300">
-<strong class="text-emerald-400">Conceptos clave:</strong> SELECT, WHERE, ORDER BY, LIMIT, LIKE, IN, BETWEEN, IS NULL
-              </p>
-</div>
-</li>
-<!-- Topic 4 -->
-<li class="topic-item">
-<button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">4</span>
-<span>JOINs - Combinación de tablas</span>
-</button>
-<div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4">
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Qué es:</strong> Operación que combina datos de dos o más tablas mediante claves. Reconstruye información normalizada.
-              </p>
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Por qué aprender:</strong> Los datos normalizados viven en tablas separadas. JOIN reconstruye la información completa cuando la necesitas.
-              </p>
-<p class="text-sm text-neutral-300">
-<strong class="text-emerald-400">Conceptos clave:</strong> INNER JOIN, LEFT JOIN, RIGHT JOIN, ON, alias de tabla
-              </p>
-</div>
-</li>
-<!-- Topic 5 -->
-<li class="topic-item">
-<button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">5</span>
-<span>GROUP BY y agregaciones: resumir datos</span>
-</button>
-<div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4">
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Qué es:</strong> Agrupa registros y aplica funciones (COUNT, SUM, AVG, MAX, MIN). Transforma datos en bruto en información.
-              </p>
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Por qué aprender:</strong> Los informes y los dashboards dependen de agregaciones. Es el camino de los datos sin procesar a las decisiones.
-              </p>
-<p class="text-sm text-neutral-300">
-<strong class="text-emerald-400">Conceptos clave:</strong> GROUP BY, HAVING, COUNT, SUM, AVG, funciones de ventana (introducción)
-              </p>
-</div>
-</li>
-<!-- Topic 6 -->
-<li class="topic-item">
-<button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">6</span>
-<span>DELETE y seguridad: eliminar con cuidado</span>
-</button>
-<div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4">
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Qué es:</strong> Comando para eliminar registros de forma segura. Requiere mucho cuidado en producción.
-              </p>
-<p class="text-sm mb-3 text-neutral-300">
-<strong class="text-emerald-400">Por qué aprender:</strong> DELETE sin WHERE es un desastre. Aprender patrones seguros es obligatorio para cualquier DBA o desarrollador.
-              </p>
-<p class="text-sm text-neutral-300">
-<strong class="text-emerald-400">Conceptos clave:</strong> DELETE FROM...WHERE, eliminación lógica, TRUNCATE, haz un backup antes de eliminar
-              </p>
-</div>
-</li>
-</ul>
-<div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-<button class="inline-flex items-center space-x-2 px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30 transition-colors border border-emerald-500/30" onclick="openModal('modal-mod12')">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-<path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-</svg>
-<span>Ver en modal</span>
-</button>
-<a class="inline-flex items-center space-x-2 px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30 transition-colors border border-emerald-500/30" href="modulo-1-2.html">
-<span>Ver completo</span>
-<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-</svg>
-</a>
-</div>
-</div>
-</div>
-</section>
-<!-- Footer -->
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>🗄️ FDB - Fundamentos de Banco de Datos | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a> - 2026</p>
-</div>
-</footer>
-<!-- Modal Module 1.1 -->
-<div class="modal" id="modal-mod11">
-<div class="modal-content">
-<div class="modal-header">
-<h3 class="text-lg font-bold text-emerald-400">Módulo 1.1 - Fundamentos y modelado</h3>
-<span class="close-modal" onclick="closeModal('modal-mod11')">×</span>
-</div>
-<div class="modal-body">
-<iframe src="modulo-1-1.html"></iframe>
-</div>
-</div>
-</div>
-<!-- Modal Module 1.2 -->
-<div class="modal" id="modal-mod12">
-<div class="modal-content">
-<div class="modal-header">
-<h3 class="text-lg font-bold text-emerald-400">Módulo 1.2 - SQL esencial</h3>
-<span class="close-modal" onclick="closeModal('modal-mod12')">×</span>
-</div>
-<div class="modal-body">
-<iframe src="modulo-1-2.html"></iframe>
-</div>
-</div>
-</div>
-<!-- JavaScript -->
-<script>
-    // Theme toggle
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .hover\:bg-emerald-500\/30:hover{background-color:rgba(5,150,105,.18)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(108,103,189,.12)}html:not(.dark) .border-primary\/40{border-color:rgba(108,103,189,.35)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-fdb/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-fdb/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-fdb/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha1/" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha1/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="./" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🗄️</span> <span class="font-bold text-lg hidden sm:inline">FDB</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html"> <span class="sm:hidden">T1</span> <span class="hidden sm:inline">Principiante</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"> <span class="sm:hidden">T2</span> <span class="hidden sm:inline">Técnico</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"> <span class="sm:hidden">T3</span> <span class="hidden sm:inline">Avanzado</span> </a> <button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"> <path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <section class="relative py-12 lg:py-16 overflow-hidden"> <div class="absolute inset-0 bg-gradient-to-br from-emerald-900/30 via-transparent to-transparent"></div> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative"> <div class="text-center"> <span class="inline-block px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-full text-sm font-semibold mb-6 border border-emerald-500/30"> RUTA 1 </span> <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6"> Fundamentos y SQL </h1> <p class="text-xl text-neutral-400 max-w-3xl mx-auto mb-8"> Aprende los fundamentos de las bases de datos relacionales y domina el SQL esencial. Desde el modelado hasta las consultas, construye una base sólida para tu carrera. </p> <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto"> <div class="bg-dark-800 rounded-xl p-3 border border-dark-600"> <span class="text-2xl font-bold text-emerald-400">2</span> <p class="text-neutral-400 text-sm">Módulos</p> </div> <div class="bg-dark-800 rounded-xl p-3 border border-dark-600"> <span class="text-2xl font-bold text-emerald-400">12</span> <p class="text-neutral-400 text-sm">Temas</p> </div> <div class="bg-dark-800 rounded-xl p-3 border border-dark-600"> <span class="text-2xl font-bold text-emerald-400">~1h</span> <p class="text-neutral-400 text-sm">Duración</p> </div> <div class="bg-dark-800 rounded-xl p-3 border border-dark-600"> <span class="text-2xl font-bold text-emerald-400">Básico</span> <p class="text-neutral-400 text-sm">Nivel</p> </div> </div> </div> </div> </section> <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16"> <h2 class="text-2xl font-bold mb-6">Descripción general de los módulos</h2> <p class="text-neutral-400 mb-8">Haz clic en una tarjeta para acceder al módulo completo.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16"> <a class="bg-dark-800 rounded-xl border border-dark-600 p-5 hover:border-emerald-500/50 hover:bg-dark-700/50 transition-all cursor-pointer block group" href="modulo-1-1.html"> <div class="flex items-center justify-between mb-3"> <span class="text-emerald-400 font-bold">1.1</span> <span class="text-xs text-neutral-500">~30 min</span> </div> <h3 class="text-lg font-bold mb-2 group-hover:text-emerald-400 transition-colors">Fundamentos y modelado</h3> <p class="text-neutral-400 text-sm">Modelo relacional, claves, restricciones, normalización y modelado ER</p> </a> <a class="bg-dark-800 rounded-xl border border-dark-600 p-5 hover:border-emerald-500/50 hover:bg-dark-700/50 transition-all cursor-pointer block group" href="modulo-1-2.html"> <div class="flex items-center justify-between mb-3"> <span class="text-emerald-400 font-bold">1.2</span> <span class="text-xs text-neutral-500">~30 min</span> </div> <h3 class="text-lg font-bold mb-2 group-hover:text-emerald-400 transition-colors">SQL esencial</h3> <p class="text-neutral-400 text-sm">CREATE, INSERT, SELECT, JOIN, GROUP BY y DELETE</p> </a> </div> </section> <section class="py-16" id="modulos"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center space-x-4"> <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center"> <span class="text-xl font-bold text-emerald-400">1.1</span> </div> <div> <div class="flex items-center space-x-2 mb-1"> <span class="text-xs text-neutral-500">~30 min</span> </div> <h2 class="text-2xl font-bold text-neutral-100">Fundamentos y modelado</h2> <p class="text-neutral-400">Entiende el modelo relacional, las claves, las restricciones, la normalización y el modelado ER</p> </div> </div> </div> <ul class="divide-y divide-dark-600"> <li class="topic-item"> <button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">1</span> <span>Modelo relacional - Tablas que organizan datos</span> </button> <div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4"> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Qué es:</strong> Sistema para organizar datos en tablas con filas y columnas, creado por Edgar Codd. Cada tabla representa una entidad del mundo real y las relaciones entre los datos se establecen de forma explícita. </p> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Por qué aprender:</strong> Base de todas las bases de datos SQL modernas. Entender el modelo relacional es un requisito previo para cualquier trabajo con bases de datos. </p> <p class="text-sm text-neutral-300"> <strong class="text-emerald-400">Conceptos clave:</strong> Tabla (relación), Fila (tupla/registro), Columna (atributo), Dominio (tipo de datos) </p> </div> </li> <li class="topic-item"> <button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">2</span> <span>Claves primarias y foráneas - Identificación y relaciones</span> </button> <div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4"> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Qué es:</strong> PK identifica cada registro de forma única. FK conecta tablas entre sí y establece relaciones entre entidades. </p> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Por qué aprender:</strong> Sin claves no hay integridad. FK impide que haya datos huérfanos y garantiza que las relaciones entre tablas sean válidas. </p> <p class="text-sm text-neutral-300"> <strong class="text-emerald-400">Conceptos clave:</strong> PRIMARY KEY, FOREIGN KEY, REFERENCES, ON DELETE CASCADE, integridad referencial </p> </div> </li> <li class="topic-item"> <button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">3</span> <span>Restricciones de integridad - Protección de los datos</span> </button> <div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4"> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Qué es:</strong> Reglas que la base de datos aplica para garantizar la validez de los datos (UNIQUE, NOT NULL, CHECK). Son restricciones declarativas en el esquema. </p> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Por qué aprender:</strong> Los datos no válidos cuestan caro. La validación en la base de datos es la última línea de defensa contra las inconsistencias. </p> <p class="text-sm text-neutral-300"> <strong class="text-emerald-400">Conceptos clave:</strong> UNIQUE, NOT NULL, CHECK, DEFAULT, validación en capas </p> </div> </li> <li class="topic-item"> <button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">4</span> <span>Normalización (1FN a 3FN) - Eliminación de redundancia</span> </button> <div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4"> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Qué es:</strong> Proceso de reorganizar tablas para reducir la duplicación y las dependencias. Sigue formas normales progresivas. </p> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Por qué aprender:</strong> Las tablas no normalizadas causan anomalías de inserción, actualización y eliminación. La normalización elimina la redundancia. </p> <p class="text-sm text-neutral-300"> <strong class="text-emerald-400">Conceptos clave:</strong> 1FN (atomicidad), 2FN (dependencia parcial), 3FN (dependencia transitiva) </p> </div> </li> <li class="topic-item"> <button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">5</span> <span>Modelado ER - Diagrama antes del código</span> </button> <div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4"> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Qué es:</strong> Diagrama Entidad-Relación que modela la estructura antes de crear tablas. Representa visualmente las entidades y sus conexiones. </p> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Por qué aprender:</strong> Construir sin modelar es como construir sin planos. Evita el retrabajo y garantiza que el esquema cumpla con los requisitos. </p> <p class="text-sm text-neutral-300"> <strong class="text-emerald-400">Conceptos clave:</strong> Entidad, atributo, relación, cardinalidad (1:1, 1:N, N:N) </p> </div> </li> <li class="topic-item"> <button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">6</span> <span>Cuándo usar una base de datos relacional - Cómo elegir el modelo adecuado</span> </button> <div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4"> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Qué es:</strong> Criterios para decidir si una base de datos relacional es la mejor opción para tu caso de uso. No todos los problemas son un clavo. </p> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Por qué aprender:</strong> No todos los problemas necesitan SQL. Saber cuándo usarlo (y cuándo no) evita problemas de arquitectura. </p> <p class="text-sm text-neutral-300"> <strong class="text-emerald-400">Conceptos clave:</strong> OLTP, datos estructurados, integridad sólida y cuándo NO usar el modelo relacional </p> </div> </li> </ul> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button class="inline-flex items-center space-x-2 px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30 transition-colors border border-emerald-500/30" onclick="openModal('modal-mod11')"> <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"> <path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path> </svg> <span>Ver en modal</span> </button> <a class="inline-flex items-center space-x-2 px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30 transition-colors border border-emerald-500/30" href="modulo-1-1.html"> <span>Ver completo</span> <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"> <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path> </svg> </a> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center space-x-4"> <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center"> <span class="text-xl font-bold text-emerald-400">1.2</span> </div> <div> <div class="flex items-center space-x-2 mb-1"> <span class="text-xs text-neutral-500">~30 min</span> </div> <h2 class="text-2xl font-bold text-neutral-100">SQL esencial</h2> <p class="text-neutral-400">Domina los comandos fundamentales: CREATE, INSERT, SELECT, JOIN, GROUP BY y DELETE</p> </div> </div> </div> <ul class="divide-y divide-dark-600"> <li class="topic-item"> <button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">1</span> <span>CREATE TABLE - Creación de estructuras</span> </button> <div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4"> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Qué es:</strong> Comando DDL para definir tablas con columnas, tipos y restricciones. El punto de partida de cualquier base de datos. </p> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Por qué aprender:</strong> Todo comienza con la tabla. Un error en la estructura afecta a todo el sistema desde el inicio. </p> <p class="text-sm text-neutral-300"> <strong class="text-emerald-400">Conceptos clave:</strong> CREATE TABLE, tipos (TEXT, INT, NUMERIC, SERIAL), PRIMARY KEY, REFERENCES </p> </div> </li> <li class="topic-item"> <button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">2</span> <span>INSERT y UPDATE - Manipulación de datos</span> </button> <div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4"> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Qué es:</strong> Comandos DML para insertar registros nuevos y actualizar los existentes. La base del CRUD. </p> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Por qué aprender:</strong> CRUD básico. Todo sistema necesita crear y modificar datos de forma segura y eficiente. </p> <p class="text-sm text-neutral-300"> <strong class="text-emerald-400">Conceptos clave:</strong> INSERT INTO...VALUES, UPDATE...SET...WHERE, RETURNING, upsert </p> </div> </li> <li class="topic-item"> <button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">3</span> <span>SELECT y WHERE - Consultar datos</span> </button> <div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4"> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Qué es:</strong> Comando para leer datos con filtros, ordenamiento y límite. El comando más usado en SQL. </p> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Por qué aprender:</strong> El 80% del trabajo con bases de datos consiste en leer. Dominar SELECT es esencial para cualquier profesional. </p> <p class="text-sm text-neutral-300"> <strong class="text-emerald-400">Conceptos clave:</strong> SELECT, WHERE, ORDER BY, LIMIT, LIKE, IN, BETWEEN, IS NULL </p> </div> </li> <li class="topic-item"> <button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">4</span> <span>JOINs - Combinación de tablas</span> </button> <div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4"> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Qué es:</strong> Operación que combina datos de dos o más tablas mediante claves. Reconstruye información normalizada. </p> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Por qué aprender:</strong> Los datos normalizados viven en tablas separadas. JOIN reconstruye la información completa cuando la necesitas. </p> <p class="text-sm text-neutral-300"> <strong class="text-emerald-400">Conceptos clave:</strong> INNER JOIN, LEFT JOIN, RIGHT JOIN, ON, alias de tabla </p> </div> </li> <li class="topic-item"> <button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">5</span> <span>GROUP BY y agregaciones: resumir datos</span> </button> <div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4"> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Qué es:</strong> Agrupa registros y aplica funciones (COUNT, SUM, AVG, MAX, MIN). Transforma datos en bruto en información. </p> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Por qué aprender:</strong> Los informes y los dashboards dependen de agregaciones. Es el camino de los datos sin procesar a las decisiones. </p> <p class="text-sm text-neutral-300"> <strong class="text-emerald-400">Conceptos clave:</strong> GROUP BY, HAVING, COUNT, SUM, AVG, funciones de ventana (introducción) </p> </div> </li> <li class="topic-item"> <button class="topic-button w-full text-left px-6 py-4 hover:bg-dark-700/50 transition-colors font-medium text-neutral-200 flex items-center space-x-3" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-sm font-bold text-emerald-400">6</span> <span>DELETE y seguridad: eliminar con cuidado</span> </button> <div class="topic-explanation mt-2 ml-11 p-4 bg-emerald-900/20 rounded-lg border-l-4 border-emerald-500 mx-6 mb-4"> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Qué es:</strong> Comando para eliminar registros de forma segura. Requiere mucho cuidado en producción. </p> <p class="text-sm mb-3 text-neutral-300"> <strong class="text-emerald-400">Por qué aprender:</strong> DELETE sin WHERE es un desastre. Aprender patrones seguros es obligatorio para cualquier DBA o desarrollador. </p> <p class="text-sm text-neutral-300"> <strong class="text-emerald-400">Conceptos clave:</strong> DELETE FROM...WHERE, eliminación lógica, TRUNCATE, haz un backup antes de eliminar </p> </div> </li> </ul> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button class="inline-flex items-center space-x-2 px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30 transition-colors border border-emerald-500/30" onclick="openModal('modal-mod12')"> <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"> <path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path> </svg> <span>Ver en modal</span> </button> <a class="inline-flex items-center space-x-2 px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30 transition-colors border border-emerald-500/30" href="modulo-1-2.html"> <span>Ver completo</span> <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"> <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path> </svg> </a> </div> </div> </div> </section> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>🗄️ FDB - Fundamentos de Banco de Datos | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> - 2026</p> </div> </footer> <div class="modal" id="modal-mod11"> <div class="modal-content"> <div class="modal-header"> <h3 class="text-lg font-bold text-emerald-400">Módulo 1.1 - Fundamentos y modelado</h3> <span class="close-modal" onclick="closeModal('modal-mod11')">×</span> </div> <div class="modal-body"> <iframe src="modulo-1-1.html"></iframe> </div> </div> </div> <div class="modal" id="modal-mod12"> <div class="modal-content"> <div class="modal-header"> <h3 class="text-lg font-bold text-emerald-400">Módulo 1.2 - SQL esencial</h3> <span class="close-modal" onclick="closeModal('modal-mod12')">×</span> </div> <div class="modal-body"> <iframe src="modulo-1-2.html"></iframe> </div> </div> </div> <script> // Theme toggle
     const themeToggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
@@ -586,7 +107,45 @@
         });
         document.body.style.overflow = 'auto';
       }
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

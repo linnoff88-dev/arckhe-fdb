@@ -1,84 +1,72 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>FDB — IA aplicada a dados</title>
-  <meta name="description" content="Guia prático: por que e como usar IA com bancos de dados — janela de contexto e RAG vetorial."/>
-  <link rel="stylesheet" href="assets/styles.css"/>
-<style>
+<!doctype html><html lang="pt-BR"><head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>FDB — IA aplicada a dados</title><meta name="description" content="Guia prático: por que e como usar IA com bancos de dados — janela de contexto e RAG vetorial."/><link rel="stylesheet" href="assets/styles.css"/><style>
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
+body { font-size: 15px; }
+.wrap, .container, .maxw { padding: 0 1rem; }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.nav, .menu { flex-wrap: wrap; }
+.btn, .cta { width: 100%; text-align: center; }
+.hero, .banner { padding: 2rem 1rem; }
+table { display: block; overflow-x: auto; }
+pre { font-size: 0.8rem; overflow-x: auto; }
+img, video { max-width: 100%; height: auto; }
 }
 @media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
+body { font-size: 14px; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.btn, .cta { padding: 0.7rem 1rem; }
 }
 @media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+.wrap, .container { max-width: 1100px; margin: 0 auto; }
 }
 /* Viewport meta (se não existir) */
-</style>
-</head>
-<body>
-  <header>
-    <nav class="nav">
-      <div class="brand"><a href="index.html">FDB</a></div>
-      <div class="menu">
-        <a href="index.html">Início</a>
-        <a href="iniciante.html">Iniciante</a>
-        <a href="tecnico.html">Técnico</a>
-        <a href="avancado.html">Avançado</a>
-        <a class="active" href="ia.html">IA</a>
-        <a href="comparativos.html">Comparativos</a>
-        <a href="gerencia-informacoes.html">Gerência</a>
-        <a href="exercicios.html">Exercícios</a>
-      </div>
-    </nav>
-  </header>
-  <main>
-    <div class="card-head"><span class="icon" aria-hidden="true">🤖</span><h1>IA aplicada a dados</h1></div>
-    <p class="muted">Por que: acelerar respostas, resumir dados, construir busca semântica e chat sobre conhecimento. Como: escolher janela de contexto adequada e aplicar RAG com vetores.</p>
-
-    <section class="section">
-      <h2>Janela de contexto (context window)</h2>
-      <ul class="list">
-        <li><b>Por que importa:</b> limita o quanto o modelo “olha” de uma vez. Estouro = perda de informaçêo relevante.</li>
-        <li><b>Como escolher:</b> estime o tamanho médio dos prompts + dados; use janelas maiores para tarefas com muitos trechos, mas prefira RAG quando o corpus crescer.</li>
-        <li><b>Boas práticas:</b> comprima/estruture entradas, use resumos e metadados; priorize trechos por relevância antes de enviar ao modelo.</li>
-      </ul>
-    </section>
-
-    <section class="section">
-      <h2>Weaviate — híbrido (vetor + BM25)</h2>
-      <p>Banco vetorial com busca híbrida. Por quê: combinar semântica e palavras‑chave. Como: upsert com vetor e consulta <code>nearVector</code>.</p>
-      <pre><code># Python — weaviate-client
+/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style></head><body><header><nav class="nav"><div class="brand"><a href="index.html">FDB</a></div><div class="menu"><a href="index.html">Início</a><a href="iniciante.html">Iniciante</a><a href="tecnico.html">Técnico</a><a href="avancado.html">Avançado</a><a class="active" href="ia.html">IA</a><a href="comparativos.html">Comparativos</a><a href="gerencia-informacoes.html">Gerência</a><a href="exercicios.html">Exercícios</a></div></nav></header><main><div class="card-head"><span class="icon" aria-hidden="true">🤖</span><h1>IA aplicada a dados</h1></div><p class="muted">Por que: acelerar respostas, resumir dados, construir busca semântica e chat sobre conhecimento. Como: escolher janela de contexto adequada e aplicar RAG com vetores.</p><section class="section"><h2>Janela de contexto (context window)</h2><ul class="list"><li><b>Por que importa:</b> limita o quanto o modelo “olha” de uma vez. Estouro = perda de informação relevante.</li><li><b>Como escolher:</b> estime o tamanho médio dos prompts + dados; use janelas maiores para tarefas com muitos trechos, mas prefira RAG quando o corpus crescer.</li><li><b>Boas práticas:</b> comprima/estruture entradas, use resumos e metadados; priorize trechos por relevância antes de enviar ao modelo.</li></ul></section><section class="section"><h2>Weaviate — híbrido (vetor + BM25)</h2><p>Banco vetorial com busca híbrida. Por quê: combinar semântica e palavras‑chave. Como: upsert com vetor e consulta <code>nearVector</code>.</p><pre><code># Python — weaviate-client
 import weaviate, os
 
 client = weaviate.WeaviateClient("http://localhost:8080")
 
-# Inserçêo com vetor gerado externamente
-vec = embed("Normalizaçêo até 3FN reduz redundância")
+# Inserção com vetor gerado externamente
+vec = embed("Normalização até 3FN reduz redundância")
 client.collections.get_or_create("documents", vectorizer_config={"none": {}})
 client.collections.get("documents").data.insert({
-  "content": "Normalizaçêo até 3FN reduz redundância",
-  "metadata": {"topic": "modelagem"}
+"content": "Normalização até 3FN reduz redundância",
+"metadata": {"topic": "modelagem"}
 }, vector=vec)
 
 # Busca semântica
@@ -86,21 +74,15 @@ q = embed("Como normalizar tabelas?")
 res = client.collections.get("documents").query.near_vector(q, limit=5)
 context = "\n".join(f"- {o['content']}" for o in res.objects)
 answer = llm.generate(f"Contexto:\n{context}\n\nPergunta: Como normalizar tabelas?")
-      </code></pre>
-    </section>
-
-    <section class="section">
-      <h2>Milvus — open source em escala</h2>
-      <p>Banco vetorial open source. Por quê: alto desempenho e ecossistema maduro. Como: coleçêo com campo <code>FLOAT_VECTOR</code>.</p>
-      <pre><code># Python — pymilvus
+</code></pre></section><section class="section"><h2>Milvus — open source em escala</h2><p>Banco vetorial open source. Por quê: alto desempenho e ecossistema maduro. Como: coleção com campo <code>FLOAT_VECTOR</code>.</p><pre><code># Python — pymilvus
 from pymilvus import connections, FieldSchema, CollectionSchema, DataType, Collection
 
 connections.connect(alias="default", host="localhost", port="19530")
 
 fields = [
-  FieldSchema(name="id", dtype=DataType.INT64, is_primary=True, auto_id=True),
-  FieldSchema(name="content", dtype=DataType.VARCHAR, max_length=2048),
-  FieldSchema(name="embedding", dtype=DataType.FLOAT_VECTOR, dim=1536),
+FieldSchema(name="id", dtype=DataType.INT64, is_primary=True, auto_id=True),
+FieldSchema(name="content", dtype=DataType.VARCHAR, max_length=2048),
+FieldSchema(name="embedding", dtype=DataType.FLOAT_VECTOR, dim=1536),
 ]
 schema = CollectionSchema(fields, description="docs")
 col = Collection("documents", schema=schema)
@@ -109,7 +91,7 @@ col = Collection("documents", schema=schema)
 col.create_index("embedding", {"index_type":"IVF_FLAT","metric_type":"COSINE","params":{"nlist":1024}})
 col.load()
 
-# Inserçêo
+# Inserção
 emb = embed("Índices aceleram leitura")
 col.insert([[None], ["Índices aceleram leitura"], [emb]])
 
@@ -118,20 +100,14 @@ q = embed("Quando criar um índice?")
 res = col.search([q], "embedding", params={"nprobe":16}, limit=5, output_fields=["content"])
 context = "\n".join(f"- {hit.entity.get('content')}" for hit in res[0])
 answer = llm.generate(f"Contexto:\n{context}\n\nPergunta: Quando criar um índice?")
-      </code></pre>
-    </section>
-
-    <section class="section">
-      <h2>Qdrant — vetorial com payload</h2>
-      <p>Armazena vetores com metadados (payload). Por quê: filtros estruturados + semântica. Como: coleçêo com <code>cosine</code>.</p>
-      <pre><code># Python — qdrant-client
+</code></pre></section><section class="section"><h2>Qdrant — vetorial com payload</h2><p>Armazena vetores com metadados (payload). Por quê: filtros estruturados + semântica. Como: coleção com <code>cosine</code>.</p><pre><code># Python — qdrant-client
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 
 qc = QdrantClient(host="localhost", port=6333)
 qc.recreate_collection(
-  collection_name="documents",
-  vectors_config=VectorParams(size=1536, distance=Distance.COSINE)
+collection_name="documents",
+vectors_config=VectorParams(size=1536, distance=Distance.COSINE)
 )
 
 emb = embed("Transações garantem atomicidade")
@@ -139,24 +115,12 @@ qc.upsert("documents", [PointStruct(id=1, vector=emb, payload={"content":"Transa
 
 q = embed("O que é ACID?")
 res = qc.search("documents", query_vector=q, limit=5)
-      </code></pre>
-    </section>
-
-    <section class="section">
-      <h2>Redis com vetores (RedisVL/FTS)</h2>
-      <pre><code># Definiçêo do índice com campo vetorial
+</code></pre></section><section class="section"><h2>Redis com vetores (RedisVL/FTS)</h2><pre><code># Definição do índice com campo vetorial
 FT.CREATE idx:docs ON HASH PREFIX 1 doc: SCHEMA embedding VECTOR HNSW 6 TYPE FLOAT32 DIM 1536 DISTANCE_METRIC COSINE content TEXT
 
 # Consulta KNN (retorna top‑5 por similaridade)
 FT.SEARCH idx:docs '*=>[KNN 5 @embedding $vec AS score]' PARAMS 2 vec &lt;BLOB_QUERY&gt; SORTBY score RETURN 2 content score DIALECT 2
-      </code></pre>
-      <div class="note">Mantenha embeddings como FLOAT32; para cosseno, normalize vetores na aplicaçêo.</div>
-    </section>
-
-    <section class="section">
-      <h2>Chroma — local/dev</h2>
-      <p>Armazenamento vetorial leve para desenvolvimento local. Por quê: simplicidade. Como: coleçêo com embeddings externos.</p>
-      <pre><code># Python — chromadb
+</code></pre><div class="note">Mantenha embeddings como FLOAT32; para cosseno, normalize vetores na aplicação.</div></section><section class="section"><h2>Chroma — local/dev</h2><p>Armazenamento vetorial leve para desenvolvimento local. Por quê: simplicidade. Como: coleção com embeddings externos.</p><pre><code># Python — chromadb
 import chromadb
 client = chromadb.Client()
 col = client.get_or_create_collection("documents")
@@ -168,35 +132,16 @@ q = embed("Como usar EXPLAIN?")
 res = col.query(query_embeddings=[q], n_results=5)
 context = "\n".join(f"- {d}" for d in res['documents'][0])
 answer = llm.generate(f"Contexto:\n{context}\n\nPergunta: Como usar EXPLAIN?")
-      </code></pre>
-    </section>
-
-    <section class="section">
-      <h2>Azure AI Search — índice vetorial</h2>
-      <p>Índice gerenciado com campos vetoriais. Por quê: integraçêo com filtros e ranking. Como: campo <code>vector</code> + skillset opcional.</p>
-      <pre><code>{
-  "name": "documents",
-  "fields": [
-    {"name":"id","type":"Edm.String","key":true},
-    {"name":"content","type":"Edm.String","searchable":true},
-    {"name":"embedding","type":"Collection(Edm.Single)","searchable":true,"vectorSearchDimensions":1536}
-  ],
-  "vectorSearch": {"algorithmConfigurations": [{"name":"vec-config","kind":"hnsw"}]}
+</code></pre></section><section class="section"><h2>Azure AI Search — índice vetorial</h2><p>Índice gerenciado com campos vetoriais. Por quê: integração com filtros e ranking. Como: campo <code>vector</code> + skillset opcional.</p><pre><code>{
+"name": "documents",
+"fields": [
+{"name":"id","type":"Edm.String","key":true},
+{"name":"content","type":"Edm.String","searchable":true},
+{"name":"embedding","type":"Collection(Edm.Single)","searchable":true,"vectorSearchDimensions":1536}
+],
+"vectorSearch": {"algorithmConfigurations": [{"name":"vec-config","kind":"hnsw"}]}
 }
-      </code></pre>
-      <div class="note">Combine busca semântica com filtros por metadados e reranking.</div>
-    </section>
-
-    <section class="section">
-      <h2>RAG com vetores</h2>
-      <p>RAG (Retrieval‑Augmented Generation) injeta conhecimento externo relevante na janela de contexto do modelo. Vetores (embeddings) permitem buscar por similaridade semântica.</p>
-      <ul class="list">
-        <li><b>Por que usar:</b> escalar além da janela, manter respostas atualizadas, reduzir alucinações.</li>
-        <li><b>Como usar (pipeline):</b> ingestêo → chunking → geraçêo de embeddings → indexaçêo vetorial → consulta → reranking opcional → montagem do prompt → geraçêo.</li>
-        <li><b>Ferramentas comuns:</b> pgvector (PostgreSQL), FAISS, Milvus, Elasticsearch/OpenSearch com vetores.</li>
-        <li><b>Dicas:</b> escolha tamanho de chunk coerente com as perguntas; armazene metadados (título, seçêo, fonte); faça avaliações offline (precisêo/recall, utilidade).</li>
-      </ul>
-      <pre><code># Exemplo conceitual (pseudocódigo)
+</code></pre><div class="note">Combine busca semântica com filtros por metadados e reranking.</div></section><section class="section"><h2>RAG com vetores</h2><p>RAG (Retrieval‑Augmented Generation) injeta conhecimento externo relevante na janela de contexto do modelo. Vetores (embeddings) permitem buscar por similaridade semântica.</p><ul class="list"><li><b>Por que usar:</b> escalar além da janela, manter respostas atualizadas, reduzir alucinações.</li><li><b>Como usar (pipeline):</b> ingestão → chunking → geração de embeddings → indexação vetorial → consulta → reranking opcional → montagem do prompt → geração.</li><li><b>Ferramentas comuns:</b> pgvector (PostgreSQL), FAISS, Milvus, Elasticsearch/OpenSearch com vetores.</li><li><b>Dicas:</b> escolha tamanho de chunk coerente com as perguntas; armazene metadados (título, seção, fonte); faça avaliações offline (precisão/recall, utilidade).</li></ul><pre><code># Exemplo conceitual (pseudocódigo)
 docs = split_into_chunks(load_corpus(), tokens=600)
 vecs = embed(docs)
 index = build_vector_index(vecs)
@@ -205,44 +150,71 @@ query = embed("Como normalizar tabelas?")
 tops = index.search(query, k=5)
 prompt = compose(system, user, context=tops)
 answer = llm.generate(prompt)
-      </code></pre>
-    </section>
-
-    <section class="section">
-      <h2>pgvector no PostgreSQL</h2>
-      <p>Armazene embeddings diretamente no PostgreSQL e faça busca por similaridade. Por quê: integra dados relacionais e semânticos no mesmo SGBD. Como: extensêo <code>pgvector</code>.</p>
-      <pre><code>-- Instalar extensêo (exige permissões de superuser)
+</code></pre></section><section class="section"><h2>pgvector no PostgreSQL</h2><p>Armazene embeddings diretamente no PostgreSQL e faça busca por similaridade. Por quê: integra dados relacionais e semânticos no mesmo SGBD. Como: extensão <code>pgvector</code>.</p><pre><code>-- Instalar extensão (exige permissões de superuser)
 CREATE EXTENSION IF NOT EXISTS vector;
 
--- Tabela com coluna vetorial (dimensêo 1536 como exemplo)
+-- Tabela com coluna vetorial (dimensão 1536 como exemplo)
 CREATE TABLE doc_chunk (
-  id BIGSERIAL PRIMARY KEY,
-  content TEXT NOT NULL,
-  embedding VECTOR(1536)
+id BIGSERIAL PRIMARY KEY,
+content TEXT NOT NULL,
+embedding VECTOR(1536)
 );
 
 -- Inserir: gere o embedding na app e envie como array
 INSERT INTO doc_chunk (content, embedding)
 VALUES (
-  'Normalizaçêo até 3FN reduz redundância',
-  '[0.012, -0.034, ...]'::vector
+'Normalização até 3FN reduz redundância',
+'[0.012, -0.034, ...]'::vector
 );
 
 -- Consulta por similaridade (menor distância = mais similar)
 -- <->: distância euclidiana | <#>: inner product | <=>: cosine
 WITH q AS (
-  SELECT '[0.010, -0.020, ...]'::vector AS v
+SELECT '[0.010, -0.020, ...]'::vector AS v
 )
 SELECT id, content
 FROM doc_chunk, q
 ORDER BY embedding <=> q.v
 LIMIT 5;
-      </code></pre>
-      <div class="note">Boas práticas: mantenha metadados (fonte, seçêo), crie índice <code>ivfflat</code> para escala e ajuste <code>lists</code>/<code>probes</code> conforme recall/latência.</div>
-    </section>
-  </main>
-  <footer>
-    <p class="muted">FDB — IA aplicada • Contato: <a href="mailto:linnoff88-dev@gmail.com">linnoff88-dev@gmail.com</a></p>
-  </footer>
-</body>
-</html>
+</code></pre><div class="note">Boas práticas: mantenha metadados (fonte, seção), crie índice <code>ivfflat</code> para escala e ajuste <code>lists</code>/<code>probes</code> conforme recall/latência.</div></section></main><footer><p class="muted">FDB — IA aplicada • Contato: <a href="mailto:linnoff88-dev@gmail.com">linnoff88-dev@gmail.com</a></p></footer><script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body></html>

@@ -1,15 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="es">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 2.1 - Índices y transacciones | FDB</title>
-<meta content="Índices para acelerar búsquedas, transacciones ACID, niveles de aislamiento y buenas prácticas SQL. Módulo técnico del curso FDB." name="description"/>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="es"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 2.1 - Índices y transacciones | FDB</title> <meta content="Índices para acelerar búsquedas, transacciones ACID, niveles de aislamiento y buenas prácticas SQL. Módulo técnico del curso FDB." name="description"> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -19,226 +39,7 @@
           }
         }
       }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-
-    /* ─── LIGHT MODE ─── */
-
-    /* Part 1 — Base overrides */
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* Part 2 — BLUE overrides */
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-500\/20 { background-color: rgba(37, 99, 235, 0.12); }
-    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105, 0.08); }
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
-
-    /* Part 3 — Remove gradients, special colors */
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(108, 103, 189, 0.12); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(108, 103, 189, 0.35); }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .text-green-400 { color: #16a34a; }
-    html:not(.dark) .text-red-400 { color: #dc2626; }
-
-    /* Part 4 — Nav override */
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-fdb/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-fdb/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-fdb/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha2/modulo-2-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-2-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
-<!-- NAVIGATION -->
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🗄️</span>
-<span class="font-bold text-lg hidden sm:inline">FDB</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html">
-<span class="sm:hidden">T1</span>
-<span class="hidden sm:inline">Principiante</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10" href="index.html">
-<span class="sm:hidden">T2</span>
-<span class="hidden sm:inline">Técnico</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
-<span class="sm:hidden">T3</span>
-<span class="hidden sm:inline">Avanzado</span>
-</a>
-<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20">
-<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-</svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20">
-<path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path>
-</svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- BREADCRUMB -->
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-blue-400" href="../../index.html">Inicio</a>
-<span>/</span>
-<a class="hover:text-blue-400" href="index.html">Ruta 2</a>
-<span>/</span>
-<span class="text-blue-400">Módulo 2.1</span>
-</div>
-</nav>
-<!-- HEADER -->
-<header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">
-        MÓDULO 2.1
-      </span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">⚡ Índices y transacciones</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Domina los índices para acelerar las búsquedas, las transacciones ACID para garantizar la consistencia y las buenas prácticas de SQL para consultas profesionales.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-blue-400">6</div>
-<div class="text-xs text-neutral-400">Temas</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-blue-400">45</div>
-<div class="text-xs text-neutral-400">Minutos</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-blue-400">Inter</div>
-<div class="text-xs text-neutral-400">Nivel</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-blue-400">Práctico</div>
-<div class="text-xs text-neutral-400">Tipo</div>
-</div>
-</div>
-</div>
-</header>
-<!-- CONTEUDO -->
-<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<!-- TOPICO 1 -->
-<section class="mb-16" id="topico-1">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">📈 Por qué usar índices</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        Un <strong class="text-blue-400">índice</strong> y una estructura auxiliar que acelera las consultas al evitar el <strong class="text-white">full table scan</strong>. Sin índice, cada búsqueda recorre toda la tabla y el rendimiento cae exponencialmente a medida que crecen los datos.
-      </p>
-<!-- Box Conceito Principal -->
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center">
-<span class="mr-2">🎯</span> Analogía: índice de un libro
-        </h3>
-<p class="text-neutral-300 mb-4">
-          Imagina que buscas un tema en un libro de 500 páginas <strong class="text-white">sin índice</strong> - leerías página por página. Con el índice, vas directamente al capítulo correcto. Un índice de base de datos funciona exactamente así.
-        </p>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2">
-<span class="text-blue-400 mt-1">•</span>
-<span><strong>B-tree:</strong> Estructura balanceada, ideal para rangos y ordenamiento (estándar en la mayoría de los SGBD)</span>
-</li>
-<li class="flex items-start space-x-2">
-<span class="text-blue-400 mt-1">•</span>
-<span><strong>Hash:</strong> Búsqueda exacta por igualdad, O(1), pero sin compatibilidad con rangos</span>
-</li>
-<li class="flex items-start space-x-2">
-<span class="text-blue-400 mt-1">•</span>
-<span><strong>Índice de cobertura:</strong> Contiene todas las columnas de la consulta, evita acceder a la tabla</span>
-</li>
-<li class="flex items-start space-x-2">
-<span class="text-blue-400 mt-1">•</span>
-<span><strong>Selectividad:</strong> Cuantos más valores únicos, mejor funciona el índice</span>
-</li>
-</ul>
-</div>
-<!-- Box Dados -->
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center">
-<span class="mr-2">📊</span> Impacto real
-        </h3>
-<ul class="space-y-2 text-neutral-300">
-<li>Tabla con <strong>1 millón de filas</strong>: escaneo completo ~500ms, escaneo por índice ~2ms</li>
-<li>Cada índice <strong>consume espacio</strong> en disco y <strong>ralentiza las escrituras</strong> (INSERT/UPDATE/DELETE)</li>
-<li>Índice en columna con <strong>baja selectividad</strong> (p. ej., boolean) generalmente no ayuda</li>
-<li>PostgreSQL crea <strong>índices automáticos</strong> para PRIMARY KEY y UNIQUE</li>
-</ul>
-</div>
-</section>
-<!-- TOPICO 2 -->
-<section class="mb-16" id="topico-2">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">🔧 CREATE INDEX en la práctica</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        Crear un índice es sencillo. Crear el índice <strong class="text-blue-400">correcto</strong> exige entender la consulta, los datos y el equilibrio entre lectura y escritura. <strong class="text-white">Un índice incorrecto es peor que ninguno</strong> - consume espacio y ralentiza las escrituras sin aportar beneficios.
-      </p>
-<!-- SQL Examples -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4">💻 Ejemplos SQL</h3>
-<pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm text-neutral-300 mb-4"><code>-- Indice simples: acelera buscas por email
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-500\/20{background-color:rgba(37,99,235,.12)}html:not(.dark) .bg-blue-500\/10{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(108,103,189,.12)}html:not(.dark) .border-primary\/40{border-color:rgba(108,103,189,.35)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .text-green-400{color:#16a34a}html:not(.dark) .text-red-400{color:#dc2626}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-fdb/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-fdb/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-fdb/" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha2/modulo-2-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-2-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🗄️</span> <span class="font-bold text-lg hidden sm:inline">FDB</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"> <span class="sm:hidden">T1</span> <span class="hidden sm:inline">Principiante</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10" href="index.html"> <span class="sm:hidden">T2</span> <span class="hidden sm:inline">Técnico</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"> <span class="sm:hidden">T3</span> <span class="hidden sm:inline">Avanzado</span> </a> <button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"> <path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-blue-400" href="../../index.html">Inicio</a> <span>/</span> <a class="hover:text-blue-400" href="index.html">Ruta 2</a> <span>/</span> <span class="text-blue-400">Módulo 2.1</span> </div> </nav> <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4"> MÓDULO 2.1 </span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">⚡ Índices y transacciones</h1> <p class="text-lg text-neutral-400 max-w-3xl">Domina los índices para acelerar las búsquedas, las transacciones ACID para garantizar la consistencia y las buenas prácticas de SQL para consultas profesionales.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">6</div> <div class="text-xs text-neutral-400">Temas</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">45</div> <div class="text-xs text-neutral-400">Minutos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">Inter</div> <div class="text-xs text-neutral-400">Nivel</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-blue-400">Práctico</div> <div class="text-xs text-neutral-400">Tipo</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-16" id="topico-1"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">📈 Por qué usar índices</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Un <strong class="text-blue-400">índice</strong> y una estructura auxiliar que acelera las consultas al evitar el <strong class="text-white">full table scan</strong>. Sin índice, cada búsqueda recorre toda la tabla y el rendimiento cae exponencialmente a medida que crecen los datos. </p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"> <span class="mr-2">🎯</span> Analogía: índice de un libro </h3> <p class="text-neutral-300 mb-4"> Imagina que buscas un tema en un libro de 500 páginas <strong class="text-white">sin índice</strong> - leerías página por página. Con el índice, vas directamente al capítulo correcto. Un índice de base de datos funciona exactamente así. </p> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"> <span class="text-blue-400 mt-1">•</span> <span><strong>B-tree:</strong> Estructura balanceada, ideal para rangos y ordenamiento (estándar en la mayoría de los SGBD)</span> </li> <li class="flex items-start space-x-2"> <span class="text-blue-400 mt-1">•</span> <span><strong>Hash:</strong> Búsqueda exacta por igualdad, O(1), pero sin compatibilidad con rangos</span> </li> <li class="flex items-start space-x-2"> <span class="text-blue-400 mt-1">•</span> <span><strong>Índice de cobertura:</strong> Contiene todas las columnas de la consulta, evita acceder a la tabla</span> </li> <li class="flex items-start space-x-2"> <span class="text-blue-400 mt-1">•</span> <span><strong>Selectividad:</strong> Cuantos más valores únicos, mejor funciona el índice</span> </li> </ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"> <span class="mr-2">📊</span> Impacto real </h3> <ul class="space-y-2 text-neutral-300"> <li>Tabla con <strong>1 millón de filas</strong>: escaneo completo ~500ms, escaneo por índice ~2ms</li> <li>Cada índice <strong>consume espacio</strong> en disco y <strong>ralentiza las escrituras</strong> (INSERT/UPDATE/DELETE)</li> <li>Índice en columna con <strong>baja selectividad</strong> (p. ej., boolean) generalmente no ayuda</li> <li>PostgreSQL crea <strong>índices automáticos</strong> para PRIMARY KEY y UNIQUE</li> </ul> </div> </section> <section class="mb-16" id="topico-2"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">🔧 CREATE INDEX en la práctica</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Crear un índice es sencillo. Crear el índice <strong class="text-blue-400">correcto</strong> exige entender la consulta, los datos y el equilibrio entre lectura y escritura. <strong class="text-white">Un índice incorrecto es peor que ninguno</strong> - consume espacio y ralentiza las escrituras sin aportar beneficios. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">💻 Ejemplos SQL</h3> <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm text-neutral-300 mb-4"><code>-- Indice simples: acelera buscas por email
 CREATE INDEX idx_cliente_email ON cliente (email);
 
 -- Indice composto: otimiza queries com WHERE cidade AND estado
@@ -253,47 +54,7 @@ CREATE INDEX idx_produto_categoria ON produto (categoria_id)
 INCLUDE (nome, preco);
 
 -- Indice unico: garante unicidade + acelera buscas
-CREATE UNIQUE INDEX idx_usuario_cpf ON usuario (cpf);</code></pre>
-</div>
-<!-- Do/Don't Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-<h4 class="font-semibold text-green-400 mb-3 flex items-center">
-<span class="mr-2">✅</span> HAZLO
-          </h4>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li>• Indexa las columnas usadas en WHERE, JOIN y ORDER BY</li>
-<li>• Prefiere índices compuestos para consultas de múltiples columnas</li>
-<li>• Usa un índice parcial para filtrar subconjuntos</li>
-<li>• Monitorea los índices no utilizados y elimínalos</li>
-</ul>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-<h4 class="font-semibold text-red-400 mb-3 flex items-center">
-<span class="mr-2">❌</span> NO HAGAS
-          </h4>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li>• Indexar columnas con baja selectividad (boolean, status)</li>
-<li>• Crear un índice para cada columna sin analizar</li>
-<li>• Ignorar el costo de escritura en tablas con muchos INSERTs</li>
-<li>• Olvidar REINDEX después de grandes cargas de datos</li>
-</ul>
-</div>
-</div>
-</section>
-<!-- TOPICO 3 -->
-<section class="mb-16" id="topico-3">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">🔬 EXPLAIN y EXPLAIN ANALYZE</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-<strong class="text-blue-400">EXPLAIN</strong> muestra el plan de ejecución que usará la base de datos. <strong class="text-blue-400">EXPLAIN ANALYZE</strong> ejecuta la consulta y muestra tiempos reales. Sin estas herramientas, optimizas a ciegas. Y <strong class="text-white">radiografía del rendimiento</strong>.
-      </p>
-<!-- SQL Examples -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4">💻 Ejemplos de uso</h3>
-<pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm text-neutral-300 mb-4"><code>-- Ver plano estimado (nao executa a query)
+CREATE UNIQUE INDEX idx_usuario_cpf ON usuario (cpf);</code></pre> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <h4 class="font-semibold text-green-400 mb-3 flex items-center"> <span class="mr-2">✅</span> HAZLO </h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li>• Indexa las columnas usadas en WHERE, JOIN y ORDER BY</li> <li>• Prefiere índices compuestos para consultas de múltiples columnas</li> <li>• Usa un índice parcial para filtrar subconjuntos</li> <li>• Monitorea los índices no utilizados y elimínalos</li> </ul> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <h4 class="font-semibold text-red-400 mb-3 flex items-center"> <span class="mr-2">❌</span> NO HAGAS </h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li>• Indexar columnas con baja selectividad (boolean, status)</li> <li>• Crear un índice para cada columna sin analizar</li> <li>• Ignorar el costo de escritura en tablas con muchos INSERTs</li> <li>• Olvidar REINDEX después de grandes cargas de datos</li> </ul> </div> </div> </section> <section class="mb-16" id="topico-3"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🔬 EXPLAIN y EXPLAIN ANALYZE</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> <strong class="text-blue-400">EXPLAIN</strong> muestra el plan de ejecución que usará la base de datos. <strong class="text-blue-400">EXPLAIN ANALYZE</strong> ejecuta la consulta y muestra tiempos reales. Sin estas herramientas, optimizas a ciegas. Y <strong class="text-white">radiografía del rendimiento</strong>. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">💻 Ejemplos de uso</h3> <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm text-neutral-300 mb-4"><code>-- Ver plano estimado (nao executa a query)
 EXPLAIN SELECT * FROM cliente WHERE email = 'ana@example.com';
 
 -- Ver plano + tempo real (executa a query)
@@ -304,55 +65,7 @@ EXPLAIN ANALYZE SELECT * FROM cliente WHERE email = 'ana@example.com';
 --   (cost=0.29..8.31 rows=1 width=64)
 --   (actual time=0.027..0.028 rows=1 loops=1)
 -- Planning Time: 0.152 ms
--- Execution Time: 0.065 ms</code></pre>
-</div>
-<!-- Box Conceito -->
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center">
-<span class="mr-2">🔍</span> Operadores del plan de ejecución
-        </h3>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-neutral-300">
-<div>
-<p class="font-semibold text-white mb-1">Seq Scan</p>
-<p class="text-sm">Recorrido secuencial de toda la tabla. Señal de que falta un índice.</p>
-</div>
-<div>
-<p class="font-semibold text-white mb-1">Index Scan</p>
-<p class="text-sm">Usa el índice para localizar registros. Lo que queremos ver.</p>
-</div>
-<div>
-<p class="font-semibold text-white mb-1">Nested Loop</p>
-<p class="text-sm">JOIN fila por fila. Eficiente para pocos registros.</p>
-</div>
-<div>
-<p class="font-semibold text-white mb-1">Hash Join</p>
-<p class="text-sm">Construye una tabla hash en memoria. Es eficiente para muchos registros.</p>
-</div>
-</div>
-</div>
-<!-- Dica pratica -->
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center">
-<span class="mr-2">💡</span> Consejo práctico
-        </h3>
-<p class="text-neutral-300 text-sm">
-          Si EXPLAIN muestra <strong>Seq Scan</strong> en una tabla grande con un filtro WHERE, probablemente falta un índice en esa columna. Crea el índice y ejecuta EXPLAIN de nuevo para confirmar que cambió a <strong>Index Scan</strong>.
-        </p>
-</div>
-</section>
-<!-- TOPICO 4 -->
-<section class="mb-16" id="topico-4">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">🔒 Transacciones ACID</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        Una <strong class="text-blue-400">transacción</strong> y un conjunto de operaciones que se ejecuta como una unidad atómica: <strong class="text-white">todo o nada</strong>. Si falla cualquier operación, todas se revierten. Una transferencia bancaria sin transacción puede hacerte perder dinero. ACID es fundamental.
-      </p>
-<!-- SQL Examples -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4">💻 Transacción en la práctica</h3>
-<pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm text-neutral-300 mb-4"><code>-- Transferencia bancaria atomica
+-- Execution Time: 0.065 ms</code></pre> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"> <span class="mr-2">🔍</span> Operadores del plan de ejecución </h3> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-neutral-300"> <div> <p class="font-semibold text-white mb-1">Seq Scan</p> <p class="text-sm">Recorrido secuencial de toda la tabla. Señal de que falta un índice.</p> </div> <div> <p class="font-semibold text-white mb-1">Index Scan</p> <p class="text-sm">Usa el índice para localizar registros. Lo que queremos ver.</p> </div> <div> <p class="font-semibold text-white mb-1">Nested Loop</p> <p class="text-sm">JOIN fila por fila. Eficiente para pocos registros.</p> </div> <div> <p class="font-semibold text-white mb-1">Hash Join</p> <p class="text-sm">Construye una tabla hash en memoria. Es eficiente para muchos registros.</p> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"> <span class="mr-2">💡</span> Consejo práctico </h3> <p class="text-neutral-300 text-sm"> Si EXPLAIN muestra <strong>Seq Scan</strong> en una tabla grande con un filtro WHERE, probablemente falta un índice en esa columna. Crea el índice y ejecuta EXPLAIN de nuevo para confirmar que cambió a <strong>Index Scan</strong>. </p> </div> </section> <section class="mb-16" id="topico-4"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">🔒 Transacciones ACID</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Una <strong class="text-blue-400">transacción</strong> y un conjunto de operaciones que se ejecuta como una unidad atómica: <strong class="text-white">todo o nada</strong>. Si falla cualquier operación, todas se revierten. Una transferencia bancaria sin transacción puede hacerte perder dinero. ACID es fundamental. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">💻 Transacción en la práctica</h3> <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm text-neutral-300 mb-4"><code>-- Transferencia bancaria atomica
 BEGIN;
   UPDATE conta SET saldo = saldo - 500.00 WHERE id = 1;
   UPDATE conta SET saldo = saldo + 500.00 WHERE id = 2;
@@ -368,46 +81,7 @@ BEGIN;
 COMMIT;
 
 -- Se algo der errado, ROLLBACK desfaz tudo
--- ROLLBACK;</code></pre>
-</div>
-<!-- ACID Cards -->
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center">
-<span class="mr-2">🎯</span> Las 4 propiedades ACID
-        </h3>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-<div class="bg-dark-800/50 rounded-lg p-4 border border-dark-600">
-<h4 class="font-bold text-blue-400 mb-1">A - Atomicidad</h4>
-<p class="text-neutral-300 text-sm">Todo o nada. Si una operación falla, todas se revierten.</p>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 border border-dark-600">
-<h4 class="font-bold text-blue-400 mb-1">C - Consistencia</h4>
-<p class="text-neutral-300 text-sm">La base de datos pasa de un estado válido a otro estado válido. Se respetan las constraints.</p>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 border border-dark-600">
-<h4 class="font-bold text-blue-400 mb-1">I - Aislamiento</h4>
-<p class="text-neutral-300 text-sm">Las transacciones concurrentes no interfieren entre sí. Cada una ve una instantánea consistente.</p>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 border border-dark-600">
-<h4 class="font-bold text-blue-400 mb-1">D - Durabilidad</h4>
-<p class="text-neutral-300 text-sm">Después de COMMIT, los datos persisten incluso si el servidor falla. WAL lo garantiza.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- TOPICO 5 -->
-<section class="mb-16" id="topico-5">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">🔄 Niveles de aislamiento</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        O <strong class="text-blue-400">nivel de aislamiento</strong> define qué ve una transacción de los cambios realizados por otras transacciones concurrentes. Un aislamiento incorrecto causa <strong class="text-white">lecturas sucias, lecturas fantasma y datos inconsistentes</strong>.
-      </p>
-<!-- SQL Examples -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4">💻 Configuración del aislamiento</h3>
-<pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm text-neutral-300 mb-4"><code>-- Definir nivel para a transacao atual
+-- ROLLBACK;</code></pre> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"> <span class="mr-2">🎯</span> Las 4 propiedades ACID </h3> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-dark-800/50 rounded-lg p-4 border border-dark-600"> <h4 class="font-bold text-blue-400 mb-1">A - Atomicidad</h4> <p class="text-neutral-300 text-sm">Todo o nada. Si una operación falla, todas se revierten.</p> </div> <div class="bg-dark-800/50 rounded-lg p-4 border border-dark-600"> <h4 class="font-bold text-blue-400 mb-1">C - Consistencia</h4> <p class="text-neutral-300 text-sm">La base de datos pasa de un estado válido a otro estado válido. Se respetan las constraints.</p> </div> <div class="bg-dark-800/50 rounded-lg p-4 border border-dark-600"> <h4 class="font-bold text-blue-400 mb-1">I - Aislamiento</h4> <p class="text-neutral-300 text-sm">Las transacciones concurrentes no interfieren entre sí. Cada una ve una instantánea consistente.</p> </div> <div class="bg-dark-800/50 rounded-lg p-4 border border-dark-600"> <h4 class="font-bold text-blue-400 mb-1">D - Durabilidad</h4> <p class="text-neutral-300 text-sm">Después de COMMIT, los datos persisten incluso si el servidor falla. WAL lo garantiza.</p> </div> </div> </div> </section> <section class="mb-16" id="topico-5"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🔄 Niveles de aislamiento</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> O <strong class="text-blue-400">nivel de aislamiento</strong> define qué ve una transacción de los cambios realizados por otras transacciones concurrentes. Un aislamiento incorrecto causa <strong class="text-white">lecturas sucias, lecturas fantasma y datos inconsistentes</strong>. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">💻 Configuración del aislamiento</h3> <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm text-neutral-300 mb-4"><code>-- Definir nivel para a transacao atual
 BEGIN;
 SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
   SELECT * FROM estoque WHERE produto_id = 42;
@@ -418,107 +92,7 @@ COMMIT;
 SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
 -- Verificar nivel atual
-SHOW transaction_isolation;</code></pre>
-</div>
-<!-- Tabela de niveis -->
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center">
-<span class="mr-2">📊</span> Comparación de los niveles
-        </h3>
-<div class="overflow-x-auto">
-<table class="w-full text-sm text-neutral-300">
-<thead>
-<tr class="border-b border-dark-600">
-<th class="text-left py-2 pr-4 text-blue-400 font-semibold">Nivel</th>
-<th class="text-center py-2 px-3 text-blue-400 font-semibold">Lectura sucia</th>
-<th class="text-center py-2 px-3 text-blue-400 font-semibold">Non-Repeatable</th>
-<th class="text-center py-2 px-3 text-blue-400 font-semibold">Fantasma</th>
-<th class="text-left py-2 pl-4 text-blue-400 font-semibold">Uso</th>
-</tr>
-</thead>
-<tbody>
-<tr class="border-b border-dark-700">
-<td class="py-2 pr-4 font-medium">READ UNCOMMITTED</td>
-<td class="text-center py-2 px-3 text-red-400">Sí</td>
-<td class="text-center py-2 px-3 text-red-400">Sí</td>
-<td class="text-center py-2 px-3 text-red-400">Sí</td>
-<td class="py-2 pl-4 text-neutral-400 text-xs">Casi nunca</td>
-</tr>
-<tr class="border-b border-dark-700">
-<td class="py-2 pr-4 font-medium">READ COMMITTED</td>
-<td class="text-center py-2 px-3 text-green-400">No</td>
-<td class="text-center py-2 px-3 text-red-400">Sí</td>
-<td class="text-center py-2 px-3 text-red-400">Sí</td>
-<td class="py-2 pl-4 text-neutral-400 text-xs">Estándar de PG</td>
-</tr>
-<tr class="border-b border-dark-700">
-<td class="py-2 pr-4 font-medium">REPEATABLE READ</td>
-<td class="text-center py-2 px-3 text-green-400">No</td>
-<td class="text-center py-2 px-3 text-green-400">No</td>
-<td class="text-center py-2 px-3 text-red-400">Sí</td>
-<td class="py-2 pl-4 text-neutral-400 text-xs">Informes</td>
-</tr>
-<tr>
-<td class="py-2 pr-4 font-medium">SERIALIZABLE</td>
-<td class="text-center py-2 px-3 text-green-400">No</td>
-<td class="text-center py-2 px-3 text-green-400">No</td>
-<td class="text-center py-2 px-3 text-green-400">No</td>
-<td class="py-2 pl-4 text-neutral-400 text-xs">Crítico</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<!-- Dica pratica -->
-<div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center">
-<span class="mr-2">💡</span> Consejo práctico
-        </h3>
-<p class="text-neutral-300 text-sm">
-          Para la mayoría de las aplicaciones, <strong>READ COMMITTED</strong> (el valor predeterminado de PostgreSQL) es suficiente. Usa <strong>REPEATABLE READ</strong> para informes que necesitan una instantánea coherente. <strong>SERIALIZABLE</strong> solo para operaciones financieras críticas donde la consistencia total es obligatoria.
-        </p>
-</div>
-</section>
-<!-- TOPICO 6 -->
-<section class="mb-16" id="topico-6">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">📋 Buenas prácticas SQL</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        SQL mal escrito y <strong class="text-blue-400">deuda técnica</strong>. Patrones y hábitos para consultas seguras, eficientes y fáciles de mantener. Las buenas prácticas de hoy evitan <strong class="text-white">incidente mañana</strong>.
-      </p>
-<!-- Do/Don't Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-<h4 class="font-semibold text-green-400 mb-3 flex items-center">
-<span class="mr-2">✅</span> HAZLO
-          </h4>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li>• Usa <strong>prepared statements</strong> para evitar SQL injection</li>
-<li>• Selecciona solo las <strong>columnas necesarias</strong> (nunca SELECT *)</li>
-<li>• Usa <strong>parámetros</strong> en lugar de concatenar valores</li>
-<li>• Monitorea <strong>queries lentas</strong> con pg_stat_statements</li>
-<li>• Mantén las transacciones <strong>cortas y enfocadas</strong></li>
-</ul>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-<h4 class="font-semibold text-red-400 mb-3 flex items-center">
-<span class="mr-2">❌</span> NO HAGAS
-          </h4>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li>• <strong>SELECT *</strong> en producción (transfiere datos innecesarios)</li>
-<li>• <strong>Concatenar</strong> entrada directa del usuario en la consulta</li>
-<li>• Transacciones <strong>largas</strong> que mantienen locks durante minutos</li>
-<li>• Ignorar <strong>EXPLAIN</strong> en consultas que se ejecutan en producción</li>
-<li>• Crear <strong>índice sin probar</strong> el impacto en las escrituras</li>
-</ul>
-</div>
-</div>
-<!-- SQL Examples -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4">💻 Ejemplos de buenas prácticas</h3>
-<pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm text-neutral-300"><code>-- RUIM: SELECT * e concatenacao
+SHOW transaction_isolation;</code></pre> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"> <span class="mr-2">📊</span> Comparación de los niveles </h3> <div class="overflow-x-auto"> <table class="w-full text-sm text-neutral-300"> <thead> <tr class="border-b border-dark-600"> <th class="text-left py-2 pr-4 text-blue-400 font-semibold">Nivel</th> <th class="text-center py-2 px-3 text-blue-400 font-semibold">Lectura sucia</th> <th class="text-center py-2 px-3 text-blue-400 font-semibold">Non-Repeatable</th> <th class="text-center py-2 px-3 text-blue-400 font-semibold">Fantasma</th> <th class="text-left py-2 pl-4 text-blue-400 font-semibold">Uso</th> </tr> </thead> <tbody> <tr class="border-b border-dark-700"> <td class="py-2 pr-4 font-medium">READ UNCOMMITTED</td> <td class="text-center py-2 px-3 text-red-400">Sí</td> <td class="text-center py-2 px-3 text-red-400">Sí</td> <td class="text-center py-2 px-3 text-red-400">Sí</td> <td class="py-2 pl-4 text-neutral-400 text-xs">Casi nunca</td> </tr> <tr class="border-b border-dark-700"> <td class="py-2 pr-4 font-medium">READ COMMITTED</td> <td class="text-center py-2 px-3 text-green-400">No</td> <td class="text-center py-2 px-3 text-red-400">Sí</td> <td class="text-center py-2 px-3 text-red-400">Sí</td> <td class="py-2 pl-4 text-neutral-400 text-xs">Estándar de PG</td> </tr> <tr class="border-b border-dark-700"> <td class="py-2 pr-4 font-medium">REPEATABLE READ</td> <td class="text-center py-2 px-3 text-green-400">No</td> <td class="text-center py-2 px-3 text-green-400">No</td> <td class="text-center py-2 px-3 text-red-400">Sí</td> <td class="py-2 pl-4 text-neutral-400 text-xs">Informes</td> </tr> <tr> <td class="py-2 pr-4 font-medium">SERIALIZABLE</td> <td class="text-center py-2 px-3 text-green-400">No</td> <td class="text-center py-2 px-3 text-green-400">No</td> <td class="text-center py-2 px-3 text-green-400">No</td> <td class="py-2 pl-4 text-neutral-400 text-xs">Crítico</td> </tr> </tbody> </table> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"> <span class="mr-2">💡</span> Consejo práctico </h3> <p class="text-neutral-300 text-sm"> Para la mayoría de las aplicaciones, <strong>READ COMMITTED</strong> (el valor predeterminado de PostgreSQL) es suficiente. Usa <strong>REPEATABLE READ</strong> para informes que necesitan una instantánea coherente. <strong>SERIALIZABLE</strong> solo para operaciones financieras críticas donde la consistencia total es obligatoria. </p> </div> </section> <section class="mb-16" id="topico-6"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">📋 Buenas prácticas SQL</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> SQL mal escrito y <strong class="text-blue-400">deuda técnica</strong>. Patrones y hábitos para consultas seguras, eficientes y fáciles de mantener. Las buenas prácticas de hoy evitan <strong class="text-white">incidente mañana</strong>. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <h4 class="font-semibold text-green-400 mb-3 flex items-center"> <span class="mr-2">✅</span> HAZLO </h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li>• Usa <strong>prepared statements</strong> para evitar SQL injection</li> <li>• Selecciona solo las <strong>columnas necesarias</strong> (nunca SELECT *)</li> <li>• Usa <strong>parámetros</strong> en lugar de concatenar valores</li> <li>• Monitorea <strong>queries lentas</strong> con pg_stat_statements</li> <li>• Mantén las transacciones <strong>cortas y enfocadas</strong></li> </ul> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <h4 class="font-semibold text-red-400 mb-3 flex items-center"> <span class="mr-2">❌</span> NO HAGAS </h4> <ul class="space-y-2 text-neutral-300 text-sm"> <li>• <strong>SELECT *</strong> en producción (transfiere datos innecesarios)</li> <li>• <strong>Concatenar</strong> entrada directa del usuario en la consulta</li> <li>• Transacciones <strong>largas</strong> que mantienen locks durante minutos</li> <li>• Ignorar <strong>EXPLAIN</strong> en consultas que se ejecutan en producción</li> <li>• Crear <strong>índice sin probar</strong> el impacto en las escrituras</li> </ul> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">💻 Ejemplos de buenas prácticas</h3> <pre class="bg-dark-900 rounded-lg p-4 overflow-x-auto text-sm text-neutral-300"><code>-- RUIM: SELECT * e concatenacao
 SELECT * FROM usuario WHERE nome = '" + input + "';
 
 -- BOM: colunas especificas e parametros
@@ -536,51 +110,7 @@ COMMIT;
 BEGIN;
   UPDATE pedido SET status = 'aprovado' WHERE id = 1;
   INSERT INTO log_auditoria (pedido_id, acao) VALUES (1, 'aprovado');
-COMMIT;</code></pre>
-</div>
-<!-- Box Conceito -->
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center">
-<span class="mr-2">🛡️</span> Lista de verificación de seguridad de SQL
-        </h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2">
-<span class="text-blue-400 mt-1">•</span>
-<span><strong>Consultas preparadas:</strong> Usar siempre para consultas con input externo</span>
-</li>
-<li class="flex items-start space-x-2">
-<span class="text-blue-400 mt-1">•</span>
-<span><strong>Principio del menor privilegio:</strong> Cada app se conecta con un usuario de base de datos con permisos mínimos</span>
-</li>
-<li class="flex items-start space-x-2">
-<span class="text-blue-400 mt-1">•</span>
-<span><strong>Monitoreo:</strong> pg_stat_statements + alertas para queries que superen X ms</span>
-</li>
-<li class="flex items-start space-x-2">
-<span class="text-blue-400 mt-1">•</span>
-<span><strong>Revisión de consultas:</strong> Usa EXPLAIN en cada consulta nueva antes de pasarla a producción</span>
-</li>
-</ul>
-</div>
-</section>
-<!-- Navegacao entre modulos -->
-<div class="flex justify-between items-center pt-8 border-t border-dark-600">
-<a class="text-neutral-400 hover:text-blue-400 transition-colors text-sm" href="index.html">
-        ← Volver a la Ruta 2
-      </a>
-<a class="text-blue-400 hover:text-blue-300 transition-colors text-sm font-semibold" href="modulo-2-2.html">
-        Módulo 2.2 - Tipos de SGBD →
-      </a>
-</div>
-</main>
-<!-- FOOTER -->
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>🗄️ FDB - Fundamentos de Banco de Datos | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a> - 2026</p>
-</div>
-</footer>
-<script>
-    // Theme toggle
+COMMIT;</code></pre> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"> <span class="mr-2">🛡️</span> Lista de verificación de seguridad de SQL </h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"> <span class="text-blue-400 mt-1">•</span> <span><strong>Consultas preparadas:</strong> Usar siempre para consultas con input externo</span> </li> <li class="flex items-start space-x-2"> <span class="text-blue-400 mt-1">•</span> <span><strong>Principio del menor privilegio:</strong> Cada app se conecta con un usuario de base de datos con permisos mínimos</span> </li> <li class="flex items-start space-x-2"> <span class="text-blue-400 mt-1">•</span> <span><strong>Monitoreo:</strong> pg_stat_statements + alertas para queries que superen X ms</span> </li> <li class="flex items-start space-x-2"> <span class="text-blue-400 mt-1">•</span> <span><strong>Revisión de consultas:</strong> Usa EXPLAIN en cada consulta nueva antes de pasarla a producción</span> </li> </ul> </div> </section> <div class="flex justify-between items-center pt-8 border-t border-dark-600"> <a class="text-neutral-400 hover:text-blue-400 transition-colors text-sm" href="index.html"> ← Volver a la Ruta 2 </a> <a class="text-blue-400 hover:text-blue-300 transition-colors text-sm font-semibold" href="modulo-2-2.html"> Módulo 2.2 - Tipos de SGBD → </a> </div> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>🗄️ FDB - Fundamentos de Banco de Datos | <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> - 2026</p> </div> </footer> <script> // Theme toggle
     const themeToggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
@@ -597,7 +127,45 @@ COMMIT;</code></pre>
       lightIcon.classList.toggle('hidden');
       document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

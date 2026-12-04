@@ -1,152 +1,73 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>FDB — Fundamentos de Banco de Dados</title>
-  <meta name="description" content="Trilhas Iniciante, Técnico e Avançado para aprender bancos de dados, com comparativos e guia de IA (janela de contexto e RAG)."/>
-  <meta property="og:title" content="FDB — Fundamentos de Banco de Dados"/>
-  <meta property="og:description" content="Aprenda bancos de dados do zero ao avançado. Compare SGBDs e use IA com RAG."/>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <script defer src="assets/ui.js"></script>
-  <meta name="color-scheme" content="light dark"/>
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body>
-  <header>
-    <nav class="nav">
-      <div class="brand">
-        <img src="01_capa.png" alt="FDB"/>
-        <span>FDB</span>
-      </div>
-      <button id="menu-toggle" class="theme-toggle" aria-label="Abrir menu" aria-expanded="false" style="display:none"></button>
-      <div class="menu" role="navigation" aria-label="Principal">
-        <a class="active" href="index.html">Início</a>
-        <a href="iniciante.html">Iniciante</a>
-        <a href="tecnico.html">Técnico</a>
-        <a href="avancado.html">Avançado</a>
-        <a href="ia.html">IA</a>
-        <a href="comparativos.html">Comparativos</a>
-        <a href="gerencia-informacoes.html">Gerência</a>
-        <a href="exercicios.html">Exercícios</a>
-      </div>
-      <button id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Alternar tema">Tema</button>
-    </nav>
-  </header>
-  <main>
-    <section class="section" aria-labelledby="kinds-title">
-      <h2 id="kinds-title">Três formas de gerenciar informaçêo</h2>
-      <div class="grid" role="list">
-        <div class="card gradient-emerald" role="listitem">
-          <div class="card-head"><span class="icon" aria-hidden="true">📊</span><h3>Estruturada</h3></div>
-          <p class="muted">Dados tabulares (colunas/linhas). SQL em SGBDs como PostgreSQL e MySQL. Ideal para registros padronizados.</p>
-          <a class="btn" href="gerencia-informacoes.html#estruturada" aria-label="Ver detalhes sobre gerência estruturada">Ver detalhes</a>
-        </div>
-        <div class="card gradient-blue" role="listitem">
-          <div class="card-head"><span class="icon" aria-hidden="true">📄</span><h3>Nêo Estruturada</h3></div>
-          <p class="muted">Texto, PDFs, imagens, áudios e vídeos. NLP e OCR para extrair significado e pesquisar conteúdo.</p>
-          <a class="btn" href="gerencia-informacoes.html#nao-estruturada" aria-label="Ver detalhes sobre gerência nêo estruturada">Ver detalhes</a>
-        </div>
-        <div class="card gradient-purple" role="listitem">
-          <div class="card-head"><span class="icon" aria-hidden="true">🔎</span><h3>Vetorial (RAG)</h3></div>
-          <p class="muted">Embeddings para busca semântica e respostas com IA. Base de sistemas RAG para consulta em linguagem natural.</p>
-          <a class="btn" href="gerencia-informacoes.html#vetorial" aria-label="Ver detalhes sobre gerência vetorial (RAG)">Ver detalhes</a>
-        </div>
-      </div>
-      <p class="muted" style="margin-top:10px">Fonte: resumo em <a href="dados.txt">docs/dados.txt</a></p>
-    </section>
-
-    <section class="hero">
-      <div>
-        <h1>Aprenda Banco de Dados — do básico ao avançado</h1>
-        <p>Trilhas práticas com o porquê e o como usar. Compare SGBDs e aplique IA (janela de contexto e RAG) no seu fluxo de dados.</p>
-        <div class="cta">
-          <a class="btn" href="iniciante.html">Começar pelo Iniciante</a>
-          <a class="btn alt" href="ia.html">Explorar Guia de IA</a>
-        </div>
-      </div>
-      <div>
-        <img src="01_anatomia_tabela.png" alt="Anatomia de Tabela"/>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Trilhas</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Iniciante</h3>
-          <p class="muted">Fundamentos, modelagem e SQL essencial. Sempre com contexto: por que e como usar.</p>
-          <a class="btn" href="iniciante.html">Acessar trilha</a>
-        </div>
-        <div class="card">
-          <h3>Técnico</h3>
-          <p class="muted">Índices, transações, tipos de BD, boas práticas de consulta e integridade.</p>
-          <a class="btn" href="tecnico.html">Acessar trilha</a>
-        </div>
-        <div class="card">
-          <h3>Avançado</h3>
-          <p class="muted">Arquiteturas, desempenho, particionamento, analítico vs transacional e governança.</p>
-          <a class="btn" href="avancado.html">Acessar trilha</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Comparativos</h2>
-      <p class="muted">Entenda diferenças entre bancos relacionais, documentos, chave-valor, colunares, grafos, séries temporais e busca. Escolha com base em objetivo, consistência, escala e custo.</p>
-      <a class="btn" href="comparativos.html">Ver comparaçêo</a>
-    </section>
-
-    <section class="section" aria-labelledby="comparativos-title">
-      <h2 id="comparativos-title">Gerência de Informações</h2>
-      <p class="muted">Veja a classificaçêo completa, exemplos e tecnologias por tipo.</p>
-      <a class="btn" href="gerencia-informacoes.html">Ver classificaçêo</a>
-    </section>
-
-    <section class="section">
-      <h2>IA aplicada a dados</h2>
-      <div class="list">
-        <div class="note">Por que usar IA: acelerar consultas, sumarizar dados, construir chat sobre base de conhecimento e guiar decisões.</div>
-        <div class="note">Como usar: escolha certa da janela de contexto e uso de RAG com vetores para escalar além do limite do modelo.</div>
-      </div>
-      <p><a href="ia.html">Acesse o guia completo</a></p>
-    </section>
-  </main>
-  <footer>
-    <p>FDB — Conteúdo educativo de Banco de Dados. Repositório com materiais e site estático em <code>docs/</code>. • Contato: <a href="mailto:linnoff88-dev@gmail.com">linnoff88-dev@gmail.com</a></p>
-  </footer>
-</body>
-</html>
-
+<!doctype html> <html lang="pt-BR" data-theme="light"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>FDB — Fundamentos de Banco de Dados</title> <meta name="description" content="Trilhas Iniciante, Técnico e Avançado para aprender bancos de dados, com comparativos e guia de IA (janela de contexto e RAG)."> <meta property="og:title" content="FDB — Fundamentos de Banco de Dados"> <meta property="og:description" content="Aprenda bancos de dados do zero ao avançado. Compare SGBDs e use IA com RAG."> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <link rel="stylesheet" href="assets/styles.css"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <script defer="defer" src="assets/ui.js"></script> <meta name="color-scheme" content="light dark"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <header> <nav class="nav"> <div class="brand"> <img src="01_capa.png" alt="FDB"> <span>FDB</span> </div> <button id="menu-toggle" class="theme-toggle" aria-label="Abrir menu" aria-expanded="false" style="display:none"></button> <div class="menu" role="navigation" aria-label="Principal"> <a class="active" href="index.html">Início</a> <a href="iniciante.html">Iniciante</a> <a href="tecnico.html">Técnico</a> <a href="avancado.html">Avançado</a> <a href="ia.html">IA</a> <a href="comparativos.html">Comparativos</a> <a href="gerencia-informacoes.html">Gerência</a> <a href="exercicios.html">Exercícios</a> </div> <button id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Alternar tema">Tema</button> </nav> </header> <main> <section class="section" aria-labelledby="kinds-title"> <h2 id="kinds-title">Três formas de gerenciar informação</h2> <div class="grid" role="list"> <div class="card gradient-emerald" role="listitem"> <div class="card-head"><span class="icon" aria-hidden="true">📊</span><h3>Estruturada</h3></div> <p class="muted">Dados tabulares (colunas/linhas). SQL em SGBDs como PostgreSQL e MySQL. Ideal para registros padronizados.</p> <a class="btn" href="gerencia-informacoes.html#estruturada" aria-label="Ver detalhes sobre gerência estruturada">Ver detalhes</a> </div> <div class="card gradient-blue" role="listitem"> <div class="card-head"><span class="icon" aria-hidden="true">📄</span><h3>Não Estruturada</h3></div> <p class="muted">Texto, PDFs, imagens, áudios e vídeos. NLP e OCR para extrair significado e pesquisar conteúdo.</p> <a class="btn" href="gerencia-informacoes.html#nao-estruturada" aria-label="Ver detalhes sobre gerência não estruturada">Ver detalhes</a> </div> <div class="card gradient-purple" role="listitem"> <div class="card-head"><span class="icon" aria-hidden="true">🔎</span><h3>Vetorial (RAG)</h3></div> <p class="muted">Embeddings para busca semântica e respostas com IA. Base de sistemas RAG para consulta em linguagem natural.</p> <a class="btn" href="gerencia-informacoes.html#vetorial" aria-label="Ver detalhes sobre gerência vetorial (RAG)">Ver detalhes</a> </div> </div> <p class="muted" style="margin-top:10px">Fonte: resumo em <a href="dados.txt">docs/dados.txt</a></p> </section> <section class="hero"> <div> <h1>Aprenda Banco de Dados — do básico ao avançado</h1> <p>Trilhas práticas com o porquê e o como usar. Compare SGBDs e aplique IA (janela de contexto e RAG) no seu fluxo de dados.</p> <div class="cta"> <a class="btn" href="iniciante.html">Começar pelo Iniciante</a> <a class="btn alt" href="ia.html">Explorar Guia de IA</a> </div> </div> <div> <img src="01_anatomia_tabela.png" alt="Anatomia de Tabela"> </div> </section> <section class="section"> <h2>Trilhas</h2> <div class="grid"> <div class="card"> <h3>Iniciante</h3> <p class="muted">Fundamentos, modelagem e SQL essencial. Sempre com contexto: por que e como usar.</p> <a class="btn" href="iniciante.html">Acessar trilha</a> </div> <div class="card"> <h3>Técnico</h3> <p class="muted">Índices, transações, tipos de BD, boas práticas de consulta e integridade.</p> <a class="btn" href="tecnico.html">Acessar trilha</a> </div> <div class="card"> <h3>Avançado</h3> <p class="muted">Arquiteturas, desempenho, particionamento, analítico vs transacional e governança.</p> <a class="btn" href="avancado.html">Acessar trilha</a> </div> </div> </section> <section class="section"> <h2>Comparativos</h2> <p class="muted">Entenda diferenças entre bancos relacionais, documentos, chave-valor, colunares, grafos, séries temporais e busca. Escolha com base em objetivo, consistência, escala e custo.</p> <a class="btn" href="comparativos.html">Ver comparação</a> </section> <section class="section" aria-labelledby="comparativos-title"> <h2 id="comparativos-title">Gerência de Informações</h2> <p class="muted">Veja a classificação completa, exemplos e tecnologias por tipo.</p> <a class="btn" href="gerencia-informacoes.html">Ver classificação</a> </section> <section class="section"> <h2>IA aplicada a dados</h2> <div class="list"> <div class="note">Por que usar IA: acelerar consultas, sumarizar dados, construir chat sobre base de conhecimento e guiar decisões.</div> <div class="note">Como usar: escolha certa da janela de contexto e uso de RAG com vetores para escalar além do limite do modelo.</div> </div> <p><a href="ia.html">Acesse o guia completo</a></p> </section> </main> <footer> <p>FDB — Conteúdo educativo de Banco de Dados. Repositório com materiais e site estático em <code>docs/</code>. • Contato: <a href="mailto:linnoff88-dev@gmail.com">linnoff88-dev@gmail.com</a></p> </footer> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
