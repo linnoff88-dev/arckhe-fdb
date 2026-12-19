@@ -1,4 +1,4 @@
-[![arckhe-fdb — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-fdb/)
+[![arckhe-fdb — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-fdb/guia/)
 
 # FDB - Fundamentos de Banco de Dados
 
@@ -73,7 +73,7 @@ E-mail: linnoff88-dev@gmail.com
 <!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-fdb/)
-- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-fdb/)
-- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-fdb/)
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-fdb/guia/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-fdb/guia/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-fdb/guia/)
 <!-- /arckhe-backlink:v1 -->
